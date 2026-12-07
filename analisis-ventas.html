@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neumar · Análisis 1 al 20 Septiembre - Octubre - Noviembre</title>
+<title>Neumar · Ventas Septiembre - Octubre - Noviembre 2026</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 <style>
@@ -208,302 +208,45 @@ footer b{color:var(--ink)}
 </style>
 </head>
 <body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand"><b>Lógica</b><small>Neumar · Análisis de ventas</small></div>
-    <nav id="nav" aria-label="Secciones"><a href="#resumen">Resumen</a><a href="#margen">Margen</a><a href="#segmentos">Segmentos</a><a href="#ventas">Ventas</a><a href="#mostrador">Mostrador</a><a href="#vendedores">Vendedores</a><a href="#productos">Productos</a><a href="#proyeccion">Proyección</a><a href="#clientes">Clientes</a><a href="#cierre">Cierre</a></nav>
-    <a class="back" href="index.html">← Informe de cierre</a>
-  </div>
-</header>
-<main class="wrap">
-<div class="hero" id="resumen">
-  <svg class="deco" viewBox="0 0 400 400" aria-hidden="true">
+<style>
+.jump{display:flex;gap:8px;margin-left:auto}
+.jump .back{white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;color:var(--teal-text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface)}
+.jump .back:hover{border-color:var(--teal)}
+.views{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.views a{text-decoration:none;font-size:14px;font-weight:600;border-radius:999px;padding:11px 20px;border:1px solid var(--teal);color:var(--teal-text);background:var(--surface)}
+.views a.main{background:var(--teal);color:#fff}
+@media (max-width:1100px){.top .wrap{flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:6px}.top nav{order:3;flex-basis:100%}section.s,.hero{scroll-margin-top:100px}}
+</style>
+<header class="top"><div class="wrap"><div class="brand"><b>Lógica</b><small>Neumar · Ventas del trimestre</small></div>
+<nav id="nav" aria-label="Secciones"><a href="#resumen">Resumen</a><a href="#margen">Margen</a><a href="#segmentos">Segmentos</a><a href="#ventas">Ventas</a><a href="#mostrador">Mostrador</a><a href="#vendedores">Vendedores</a><a href="#productos">Productos</a><a href="#proyeccion">Proyección</a><a href="#clientes">Clientes</a><a href="#cierre">Cierre</a></nav>
+<div class="jump"><a class="back" href="index.html">← Noviembre</a><a class="back" href="octubre.html">Octubre</a></div></div></header><main class="wrap"><div class="hero" id="resumen"><svg class="deco" viewBox="0 0 400 400" aria-hidden="true">
     <circle cx="250" cy="170" r="150" fill="none" stroke="#C4C4C4" stroke-width="40" opacity=".55"/>
     <circle cx="190" cy="190" r="165" fill="none" stroke="#0094BA" stroke-width="40" opacity=".22"/>
     <polygon points="430,20 430,70 150,350 100,350" fill="#0094BA" opacity=".18"/>
-  </svg>
-  <div style="position:relative">
-    <div class="eyebrow">Neumar · Ventas y márgenes</div>
-    <h1>Análisis 1 al 20 Septiembre - Octubre - Noviembre</h1>
-    <p class="lead">Comparativa de ventas por tipo de cliente y por vendedor, cómo se calcula el margen del reporte «Cuadro de mando comercial», medidas, servicios y marcas, y la proyección de noviembre.</p>
-    <div class="meta">
-      <span>Preparado por <b>Lógica</b></span>
-      <span>Fecha de corte <b>21 de noviembre de 2026, 16:00</b></span>
-      <span>Importes <b>sin IVA</b></span>
-      <span>Fuente <b>pedidos confirmados en Odoo (3.101 líneas, 1.947 pedidos)</b></span>
-    </div>
-  </div>
-  <div class="kpis">
-<div class="kpi"><div class="l">Mostrador 1–20 (M)</div><div class="v sm">40,8 → 36,7 → 55,1</div><div class="s">Nov vs Oct <span class="dl up">▲ +50%</span> · vs Sep <span class="dl up">▲ +35%</span></div></div>
-<div class="kpi"><div class="l">Pedidos de Mostrador por día</div><div class="v sm">7,3 → 8,4 → 11,6</div><div class="s">Antes del Chatroom → implementación → 100% activo</div></div>
-<div class="kpi"><div class="l">Mayorista / Reventa 1–20 (M)</div><div class="v sm">136,8 → 96,7 → 64,7</div><div class="s">Nov vs Oct <span class="dl dn">▼ -33%</span> · vs Sep <span class="dl dn">▼ -53%</span></div></div>
-<div class="kpi"><div class="l">Margen total 1–20</div><div class="v sm">34,8% → 38,2% → 43,3%</div><div class="s">Margen en pesos: 93,1 → 84,5 → 95,2 M</div></div>
-  </div>
-</div>
-<section class="s" id="margen">
-<div class="sh"><h2>Cómo se calcula el margen del reporte</h2><p>El reporte "Cuadro de mando comercial" (Ventas → Reportes) calcula el margen por cada línea de pedido y después lo suma.</p></div>
-
-
-<div class="grid g2">
-<div class="card"><h3>Fórmula</h3>
-<p style="margin:0 0 8px"><b>Margen de la línea = Subtotal sin IVA − (Cantidad × Costo del producto)</b></p>
-<ul>
-<li><b>Subtotal sin IVA:</b> lo facturado en la línea del pedido, ya con descuentos.</li>
-<li><b>Costo del producto:</b> el costo cargado en la ficha del producto en Odoo (hoy, no el histórico del mes de la venta).</li>
-<li><b>Margen %:</b> margen total dividido ventas sin IVA.</li>
-<li>La fórmula usa solo precio y costo del producto: no descuenta comisiones, flete, costo financiero ni impuestos.</li>
-<li><b>Productos sin costo cargado</b> (servicios como balanceo o servicio completo, y 4% de lo vendido): el costo vale cero, así que <b>el margen es el 100% del precio</b>.</li>
-</ul></div>
-<div class="card"><h3>Ejemplos reales (noviembre)</h3><div class="tw"><table>
-<tr><th>Línea</th><th class="r">Cant.</th><th class="r">Subtotal</th><th class="r">Costo unit.</th><th class="r">Margen</th><th class="r">%</th></tr>
-<tr><td>185/60 R15 Sunfull SF60</td><td class="r">2</td><td class="r">114.214,88</td><td class="r">39.016</td><td class="r">36.182,88</td><td class="r">31,7%</td></tr>
-<tr><td>195/75 R16 Sunfull</td><td class="r">2</td><td class="r">297.520,68</td><td class="r">64.398</td><td class="r">168.724,68</td><td class="r">56,7%</td></tr>
-<tr><td>Servicio completo</td><td class="r">1</td><td class="r">90.834,02</td><td class="r">0</td><td class="r">90.834,02</td><td class="r">100%</td></tr>
-</table></div>
-<p class="note">Reproduje el cálculo línea por línea y coincide con el reporte: margen de 156,8 M en septiembre, 165,3 M en octubre y 97,0 M en noviembre a hoy (37,0%, 38,6% y 43,4% del total del mes).</p></div>
-</div>
-<div class="card bad-b" style="margin-top:14px"><h3>Qué hay que tener en cuenta al leerlo</h3><ul>
-<li>Los pedidos de solo servicios o repuestos tienen margen de 59% a 82%, y suben el promedio general. Los neumáticos rinden entre 25% y 45% según el cliente.</li>
-<li>Si se cambia el costo de un producto en la ficha, el margen de las ventas pasadas se recalcula con el costo nuevo.</li>
-<li>Un 4% de lo vendido son productos sin costo cargado (34 de 367 productos). Conviene completarlos para que el margen sea más real.</li>
-</ul></div>
-
-</section>
-<section class="s alt" id="segmentos">
-<div class="sh"><h2>Cómo se separa Mostrador de Mayorista</h2><p>Por cliente y por tipo de operación, sin mirar el equipo de ventas. Solo existen dos etiquetas de cliente en Odoo; "Cliente Reventa" está en 71 de los 963 clientes que compraron desde septiembre.</p></div>
-
-
-<div class="grid g2">
-<div class="card"><h3>Reglas usadas</h3><ul>
-<li><b>Mayorista / Reventa:</b> cliente con la etiqueta "Cliente Reventa".</li>
-<li><b>Mostrador:</b> cliente sin etiqueta con condición fiscal "Consumidor Final", salvo el canal Seguros / MELI / Otros, que se muestra aparte porque no es venta de sucursal.</li>
-<li><b>Empresas sin etiqueta:</b> clientes con CUIT (Responsable Inscripto, Monotributo, Exento) sin la etiqueta de reventa. Mezcla compras de mostrador con factura A, flotas y posibles mayoristas sin etiquetar; no se forzó a ningún lado.</li>
-</ul></div>
-<div class="card"><h3>Perfil de cada segmento (1–20 nov)</h3><div class="tw"><table>
-<tr><th>Segmento</th><th class="r">Clientes</th><th class="r">Pedidos</th><th class="r">Ticket prom.</th><th class="r">Neum. por pedido</th><th class="r">Margen</th><th class="r">% de ventas</th></tr>
-<tr><td><b>Mostrador (consumidor final, sucursales)</b></td><td class='r'>162</td><td class='r'>197</td><td class='r'>280 mil</td><td class='r'>2,2</td><td class='r'>53,9%</td><td class='r'>25%</td></tr><tr><td><b>Consumidor final vía Seguros / MELI / Otros</b></td><td class='r'>47</td><td class='r'>52</td><td class='r'>469 mil</td><td class='r'>2,7</td><td class='r'>48,2%</td><td class='r'>11%</td></tr><tr><td><b>Empresas sin etiqueta de reventa</b></td><td class='r'>111</td><td class='r'>166</td><td class='r'>456 mil</td><td class='r'>1,8</td><td class='r'>39,1%</td><td class='r'>34%</td></tr><tr><td><b>Mayorista / Reventa (etiqueta "Cliente Reventa")</b></td><td class='r'>41</td><td class='r'>106</td><td class='r'>610 mil</td><td class='r'>6,6</td><td class='r'>37,4%</td><td class='r'>29%</td></tr>
-</table></div></div>
-</div>
-<div class="card" style="margin-top:14px"><h3>Por tamaño de operación (neumáticos por pedido, 1–20)</h3><div class="tw"><table>
-<tr><th>Neumáticos por pedido</th><th class="r">Ventas Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Margen Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Pedidos Sep / Oct / Nov</th></tr>
-<tr><td>Sin neumáticos (servicios, repuestos)</td><td class="r">14,2</td><td class="r">8,2</td><td class="r">12,2</td><td class="r">81,3%</td><td class="r">82,3%</td><td class="r">59,0%</td><td class="r">144 / 107 / 148</td></tr>
-<tr><td>1 a 3</td><td class="r">45,1</td><td class="r">44,6</td><td class="r">44,9</td><td class="r">40,1%</td><td class="r">44,1%</td><td class="r">43,9%</td><td class="r">137 / 149 / 143</td></tr>
-<tr><td>4 a 7</td><td class="r">75,3</td><td class="r">83,1</td><td class="r">116,0</td><td class="r">41,3%</td><td class="r">39,8%</td><td class="r">44,0%</td><td class="r">117 / 125 / 201</td></tr>
-<tr><td>8 o más (volumen)</td><td class="r">132,8</td><td class="r">85,6</td><td class="r">46,9</td><td class="r">24,4%</td><td class="r">29,2%</td><td class="r">36,9%</td><td class="r">51 / 41 / 29</td></tr>
-</table></div>
-<p class="note">Las operaciones de 8 o más neumáticos son las de menor margen y las que más cayeron: 51 pedidos en septiembre, 29 en noviembre. Los pedidos de 1 a 7 neumáticos son venta de mostrador típica (un juego de 4) y crecen.</p></div>
-
-</section>
-<section class="s" id="ventas">
-<div class="sh"><h2>Ventas y margen 1–20 por segmento</h2><p>Millones de pesos sin IVA. Margen con la misma fórmula del reporte.</p></div>
-
-
-<div class="grid g2">
-<div class="card"><h3>Ventas (M)</h3><div class="legend"><span><i style="background:var(--m1)"></i>1–20 Sep</span><span><i style="background:var(--m2)"></i>1–20 Oct</span><span><i style="background:var(--m3)"></i>1–20 Nov</span></div><div class="chartbox"><canvas id="c1" role="img" aria-label="Ventas 1 a 20 por segmento"></canvas></div></div>
-<div class="card"><h3>Margen %</h3><div class="legend"><span><i style="background:var(--m1)"></i>Sep</span><span><i style="background:var(--m2)"></i>Oct</span><span><i style="background:var(--m3)"></i>Nov</span></div><div class="chartbox"><canvas id="c2" role="img" aria-label="Margen porcentual por segmento"></canvas></div></div>
-</div>
-<div class="card" style="margin-top:14px"><div class="tw"><table>
-<tr><th>Segmento</th><th class="r">Ventas Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Nov vs Oct</th><th class="r">Nov vs Sep</th><th class="r">Margen Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Nov vs Oct</th></tr>
-<tr><td><b>Mostrador (consumidor final, sucursales)</b></td><td class='r'>40,8</td><td class='r'>36,7</td><td class='r'>55,1</td><td class='r'><span class="dl up">▲ +50%</span></td><td class='r'><span class="dl up">▲ +35%</span></td><td class='r'>52,5%</td><td class='r'>50,3%</td><td class='r'>53,9%</td><td class='r'><span class="dl up">▲ +3,6 pp</span></td></tr><tr><td><b>Consumidor final vía Seguros / MELI / Otros</b></td><td class='r'>2,3</td><td class='r'>8,5</td><td class='r'>24,4</td><td class='r'><span class="dl up">▲ +187%</span></td><td class='r'><span class="dl up">▲ +961%</span></td><td class='r'>49,7%</td><td class='r'>49,0%</td><td class='r'>48,2%</td><td class='r'><span class="dl eq">■ -0,8 pp</span></td></tr><tr><td><b>Empresas sin etiqueta de reventa</b></td><td class='r'>87,5</td><td class='r'>79,5</td><td class='r'>75,7</td><td class='r'><span class="dl dn">▼ -5%</span></td><td class='r'><span class="dl dn">▼ -13%</span></td><td class='r'>40,4%</td><td class='r'>36,6%</td><td class='r'>39,1%</td><td class='r'><span class="dl up">▲ +2,5 pp</span></td></tr><tr><td><b>Mayorista / Reventa (etiqueta "Cliente Reventa")</b></td><td class='r'>136,8</td><td class='r'>96,7</td><td class='r'>64,7</td><td class='r'><span class="dl dn">▼ -33%</span></td><td class='r'><span class="dl dn">▼ -53%</span></td><td class='r'>25,8%</td><td class='r'>33,8%</td><td class='r'>37,4%</td><td class='r'><span class="dl up">▲ +3,6 pp</span></td></tr><tr class='tot'><td>TOTAL</td><td class='r'>267,4</td><td class='r'>221,5</td><td class='r'>219,9</td><td class='r'><span class="dl eq">■ -1%</span></td><td class='r'><span class="dl dn">▼ -18%</span></td><td class='r'>34,8%</td><td class='r'>38,2%</td><td class='r'>43,3%</td><td class='r'><span class="dl up">▲ +5,2 pp</span></td></tr>
-</table></div></div>
-<div class="grid g2" style="margin-top:14px">
-<div class="card good-b"><h3>✓ Lo que ya se ve</h3><ul>
-<li><b>Mostrador:</b> 55,1 M contra 36,7 M en octubre y 40,8 M en septiembre. Pedidos: 144 → 122 → 197. Clientes distintos: 114 → 104 → 162. Ticket estable, cerca de 280 mil.</li>
-<li><b>Margen de Mostrador:</b> se mantiene alto, 52,5% → 50,3% → 53,9%.</li>
-<li><b>Seguros / MELI / Otros</b> (consumidor final): 2,3 → 8,5 → 24,4 M.</li>
-<li><b>Margen total:</b> 34,8% → 38,2% → 43,3%, y 95,2 M en pesos contra 84,5 M en octubre y 93,1 M en septiembre.</li></ul></div>
-<div class="card bad-b"><h3>△ Lo que pesa en contra</h3><ul>
-<li><b>Mayorista / Reventa cae</b> de 136,8 a 64,7 M, y pasa de 51% a 29% de las ventas. Es lo que hace que el total 1–20 baje de 267,4 a 219,9 M aunque Mostrador crezca.</li>
-<li><b>Empresas sin etiqueta</b> también bajan, de 87,5 a 75,7 M.</li>
-<li>Parte de la mejora del margen total es mix: se vende menos al segmento de menor margen (reventa, 25,8% → 37,4%).</li></ul></div>
-</div>
-
-</section>
-<section class="s alt" id="mostrador">
-<div class="sh"><h2>Mostrador antes y después del Chatroom</h2><p>Solo consumidor final de sucursales (sin Seguros / MELI / Otros). El Chatroom se implementó a mediados de octubre y en noviembre está activo al 100%.</p></div>
-
-
-<div class="grid g2">
-<div class="card"><h3>Pedidos por día con actividad</h3><div class="chartbox"><canvas id="c3" role="img" aria-label="Pedidos por día en Mostrador"></canvas></div></div>
-<div class="card"><h3>Detalle por período</h3><div class="tw"><table>
-<tr><th>Período</th><th class="r">Ventas M</th><th class="r">Pedidos</th><th class="r">Clientes</th><th class="r">Días</th><th class="r">Ped./día</th><th class="r">Ticket</th></tr>
-<tr><td>1–20 sep</td><td class="r">40,8</td><td class="r">144</td><td class="r">114</td><td class="r">17</td><td class="r">8,5</td><td class="r">283 mil</td></tr>
-<tr><td>1–15 oct (previo)</td><td class="r">30,1</td><td class="r">88</td><td class="r">75</td><td class="r">12</td><td class="r">7,3</td><td class="r">342 mil</td></tr>
-<tr><td>16–31 oct (implementación)</td><td class="r">33,0</td><td class="r">118</td><td class="r">94</td><td class="r">14</td><td class="r">8,4</td><td class="r">279 mil</td></tr>
-<tr class="tot"><td>1–20 nov (100% activo)</td><td class="r">55,1</td><td class="r">197</td><td class="r">162</td><td class="r">17</td><td class="r">11,6</td><td class="r">280 mil</td></tr>
-</table></div>
-<p class="note">Pedidos por día: +59% frente al período previo al Chatroom y +38% frente a la implementación. Días con actividad = días con al menos un pedido. Noviembre incluye el feriado del 9/11.</p></div>
-</div>
-
-</section>
-<section class="s" id="vendedores">
-<div class="sh"><h2>Desarrollo por vendedor</h2><p>Ventas 1–20 sin IVA en millones, margen con la fórmula del reporte, y a la derecha el origen de las ventas de noviembre por tipo de cliente (CF = consumidor final, EMP = empresas sin etiqueta, MAY = reventa).</p></div>
-
-
-<div class="card"><div class="tw"><table>
-<tr><th>Vendedor</th><th class="r">Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Nov vs Oct</th><th class="r">Margen Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Nov vs Oct</th><th class="r">Margen Nov $M</th><th class="r">Nov CF</th><th class="r">Nov EMP</th><th class="r">Nov MAY</th></tr>
-<tr><td><b>Luciano Spagnuolo</b></td><td class='r'>35,4</td><td class='r'>36,8</td><td class='r'>32,4</td><td class='r'><span class="dl dn">▼ -12%</span></td><td class='r'>45,9%</td><td class='r'>40,1%</td><td class='r'>40,8%</td><td class='r'><span class="dl eq">■ +0,7 pp</span></td><td class='r'>13,2</td><td class='r'>12,2</td><td class='r'>20,2</td><td class='r'>0,0</td></tr><tr><td><b>Vendedor de Sucursal 1</b></td><td class='r'>20,0</td><td class='r'>26,5</td><td class='r'>25,5</td><td class='r'><span class="dl dn">▼ -4%</span></td><td class='r'>48,8%</td><td class='r'>40,9%</td><td class='r'>51,9%</td><td class='r'><span class="dl up">▲ +11,1 pp</span></td><td class='r'>13,2</td><td class='r'>7,0</td><td class='r'>18,5</td><td class='r'>0,0</td></tr><tr><td><b>Gonzalo Gatica</b></td><td class='r'>20,4</td><td class='r'>15,5</td><td class='r'>17,8</td><td class='r'><span class="dl up">▲ +15%</span></td><td class='r'>47,9%</td><td class='r'>50,3%</td><td class='r'>54,5%</td><td class='r'><span class="dl up">▲ +4,2 pp</span></td><td class='r'>9,7</td><td class='r'>14,9</td><td class='r'>1,6</td><td class='r'>1,4</td></tr><tr><td><b>Vendedor Sucursal 2</b></td><td class='r'>10,5</td><td class='r'>8,5</td><td class='r'>7,9</td><td class='r'><span class="dl dn">▼ -7%</span></td><td class='r'>52,2%</td><td class='r'>52,7%</td><td class='r'>50,0%</td><td class='r'><span class="dl dn">▼ -2,7 pp</span></td><td class='r'>4,0</td><td class='r'>6,7</td><td class='r'>1,2</td><td class='r'>0,0</td></tr><tr><td><b>Tomás Palomino</b></td><td class='r'>22,9</td><td class='r'>26,0</td><td class='r'>24,2</td><td class='r'><span class="dl dn">▼ -7%</span></td><td class='r'>43,4%</td><td class='r'>43,7%</td><td class='r'>43,4%</td><td class='r'><span class="dl eq">■ -0,3 pp</span></td><td class='r'>10,5</td><td class='r'>6,2</td><td class='r'>2,9</td><td class='r'>15,1</td></tr><tr><td><b>Rodrigo Aime</b></td><td class='r'>6,9</td><td class='r'>3,4</td><td class='r'>8,0</td><td class='r'><span class="dl up">▲ +135%</span></td><td class='r'>40,7%</td><td class='r'>20,6%</td><td class='r'>40,0%</td><td class='r'><span class="dl up">▲ +19,4 pp</span></td><td class='r'>3,2</td><td class='r'>1,7</td><td class='r'>3,3</td><td class='r'>3,0</td></tr><tr><td><b>Lautaro Cadelago</b></td><td class='r'>5,6</td><td class='r'>13,2</td><td class='r'>32,5</td><td class='r'><span class="dl up">▲ +146%</span></td><td class='r'>43,4%</td><td class='r'>46,7%</td><td class='r'>47,9%</td><td class='r'><span class="dl up">▲ +1,1 pp</span></td><td class='r'>15,6</td><td class='r'>24,4</td><td class='r'>6,9</td><td class='r'>1,2</td></tr><tr><td><b>Mariano Fernández</b></td><td class='r'>105,2</td><td class='r'>55,0</td><td class='r'>34,1</td><td class='r'><span class="dl dn">▼ -38%</span></td><td class='r'>23,0%</td><td class='r'>29,8%</td><td class='r'>36,7%</td><td class='r'><span class="dl up">▲ +6,8 pp</span></td><td class='r'>12,5</td><td class='r'>0,0</td><td class='r'>9,5</td><td class='r'>24,6</td></tr><tr><td><b>Rodrigo Cozzolino</b></td><td class='r'>0,0</td><td class='r'>1,3</td><td class='r'>7,5</td><td class='r'><span class="dl up">▲ +477%</span></td><td class='r'>n/d</td><td class='r'>53,8%</td><td class='r'>52,4%</td><td class='r'><span class="dl dn">▼ -1,4 pp</span></td><td class='r'>3,9</td><td class='r'>5,6</td><td class='r'>0,9</td><td class='r'>1,0</td></tr><tr><td><b>Jorge Orozco</b></td><td class='r'>40,6</td><td class='r'>35,3</td><td class='r'>30,0</td><td class='r'><span class="dl dn">▼ -15%</span></td><td class='r'>30,6%</td><td class='r'>32,0%</td><td class='r'>31,5%</td><td class='r'><span class="dl eq">■ -0,5 pp</span></td><td class='r'>9,4</td><td class='r'>0,9</td><td class='r'>10,6</td><td class='r'>18,4</td></tr><tr class='tot'><td>TOTAL</td><td class='r'>267,5</td><td class='r'>221,5</td><td class='r'>219,9</td><td class='r'><span class="dl eq">■ -1%</span></td><td class='r'>34,8%</td><td class='r'>38,2%</td><td class='r'>43,3%</td><td class='r'><span class="dl up">▲ +5,2 pp</span></td><td class='r'>95,2</td><td class='r'>79,6</td><td class='r'>75,6</td><td class='r'>64,7</td></tr>
-</table></div>
-<p class="note">"Vendedor de Sucursal 1" y "Vendedor Sucursal 2" son usuarios compartidos. Luciano y la Sucursal 1 venden sobre todo a empresas sin etiqueta; Gonzalo, la Sucursal 2 y Lautaro, a consumidor final; Mariano, Jorge y Tomás, a reventa.</p></div>
-
-</section>
-<section class="s alt" id="productos">
-<div class="sh"><h2>Medidas, servicios y marcas</h2><p>Primeros 20 días de cada mes, sin IVA, margen con la fórmula del reporte. Medida y marca salen del nombre del producto (Odoo no tiene campos para eso); unos 26 de los 187 neumáticos tienen un nombre atípico y quedan fuera del detalle por medida.</p></div>
-
-
-
-<div class="card"><h3>Por tipo de producto</h3><div class="tw"><table>
-<tr><th>Tipo</th><th class="r">Ventas Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Margen Sep</th><th class="r">Oct</th><th class="r">Nov</th><th class="r">Unidades Sep / Oct / Nov</th></tr>
-<tr><td><b>Neumáticos</b></td><td class="r">249,2</td><td class="r">208,9</td><td class="r">203,0</td><td class="r">31,2%</td><td class="r">35,4%</td><td class="r">41,2%</td><td class="r">2.322 / 1.632 / 1.572</td></tr>
-<tr><td><b>Servicios</b></td><td class="r">13,1</td><td class="r">10,4</td><td class="r">12,4</td><td class="r">94,7%</td><td class="r">91,4%</td><td class="r">98,9%</td><td class="r">319 / 261 / 313</td></tr>
-<tr><td><b>Repuestos y accesorios</b></td><td class="r">4,0</td><td class="r">2,2</td><td class="r">4,4</td><td class="r">45,9%</td><td class="r">45,4%</td><td class="r">-14,9%</td><td class="r">62 / 49 / 67</td></tr>
-</table></div>
-<p class="note">Otros productos: 1,1 M en septiembre. Precio promedio por neumático: 107 mil en septiembre, 128 mil en octubre y 129 mil en noviembre.</p></div>
-
-<div class="grid g2" style="margin-top:14px">
-<div class="card"><h3>Marcas (neumáticos)</h3><div class="tw"><table>
-<tr><th>Marca</th><th class="r">Ventas M Sep / Oct / Nov</th><th class="r">Unidades</th><th class="r">Margen %</th></tr>
-<tr><td><b>Sunfull</b></td><td class="r">188,4 / 136,4 / 146,8</td><td class="r">1.944 / 1.337 / 1.254</td><td class="r">32 / 39 / 45</td></tr>
-<tr><td>Bridgestone</td><td class="r">14,6 / 18,9 / 6,4</td><td class="r">45 / 41 / 27</td><td class="r">31 / 31 / 36</td></tr>
-<tr><td>Triangle</td><td class="r">3,5 / 18,1 / 15,4</td><td class="r">12 / 54 / 36</td><td class="r">38 / 19 / 22</td></tr>
-<tr><td>Sailun</td><td class="r">8,1 / 8,8 / 5,4</td><td class="r">96 / 66 / 43</td><td class="r">28 / 31 / 29</td></tr>
-<tr><td>Firestone</td><td class="r">4,5 / 6,7 / 4,0</td><td class="r">29 / 20 / 18</td><td class="r">25 / 34 / 44</td></tr>
-<tr><td>Zetum</td><td class="r">7,7 / 4,1 / 2,4</td><td class="r">20 / 10 / 6</td><td class="r">20 / 23 / 19</td></tr>
-<tr><td>Firemax</td><td class="r">8,2 / 1,9 / 0,8</td><td class="r">97 / 22 / 8</td><td class="r">30 / 38 / 38</td></tr>
-<tr><td>Atrezzo</td><td class="r">0,9 / 0,8 / 6,1</td><td class="r">12 / 10 / 84</td><td class="r">36 / 38 / 28</td></tr>
-<tr><td>Mirage</td><td class="r">0,7 / 1,7 / 3,9</td><td class="r">4 / 10 / 26</td><td class="r">33 / 41 / 39</td></tr>
-<tr><td>Otras / sin marca en el nombre</td><td class="r">0,9 / 4,6 / 8,7</td><td class="r">4 / 23 / 46</td><td class="r">44 / 31 / 39</td></tr>
-</table></div></div>
-<div class="card"><h3>Marca por tipo de cliente (1–20 nov)</h3><div class="tw"><table>
-<tr><th>Marca</th><th class="r">Consumidor final</th><th class="r">Empresas</th><th class="r">Reventa</th></tr>
-<tr><td><b>Sunfull</b></td><td class="r">57,0 M · 49%</td><td class="r">39,8 M · 44%</td><td class="r">49,9 M · 41%</td></tr>
-<tr><td>Bridgestone</td><td class="r">4,2 M · 41%</td><td class="r">2,2 M · 26%</td><td class="r">-</td></tr>
-<tr><td>Triangle</td><td class="r">-</td><td class="r">12,0 M · 23%</td><td class="r">3,4 M · 20%</td></tr>
-<tr><td>Sailun</td><td class="r">0,3 M · 50%</td><td class="r">2,9 M · 35%</td><td class="r">2,2 M · 18%</td></tr>
-<tr><td>Firestone</td><td class="r">2,1 M · 46%</td><td class="r">1,9 M · 42%</td><td class="r">-</td></tr>
-<tr><td>Otras marcas</td><td class="r">7,6 M · 41%</td><td class="r">8,3 M · 33%</td><td class="r">9,2 M · 31%</td></tr>
-</table></div><p class="note">Ventas en millones y margen %. Sunfull es el 72% de las ventas de neumáticos de noviembre (76% en septiembre).</p></div>
-</div>
-
-<div class="grid g2" style="margin-top:14px">
-<div class="card"><h3>Medidas más vendidas (unidades)</h3><div class="tw"><table>
-<tr><th>Medida</th><th class="r">Unidades Sep / Oct / Nov</th><th class="r">Ventas M</th><th class="r">Margen %</th></tr>
-<tr><td>175/65 R14</td><td class="r">300 / 150 / 209</td><td class="r">15,7 / 9,7 / 13,6</td><td class="r">26 / 42 / 43</td></tr>
-<tr><td>175/70 R13</td><td class="r">256 / 175 / 38</td><td class="r">13,9 / 9,7 / 2,4</td><td class="r">35 / 36 / 39</td></tr>
-<tr><td>255/70 R16</td><td class="r">54 / 48 / 155</td><td class="r">6,5 / 8,5 / 26,8</td><td class="r">25 / 47 / 47</td></tr>
-<tr><td>185/65 R14</td><td class="r">71 / 54 / 114</td><td class="r">5,1 / 4,1 / 7,8</td><td class="r">37 / 40 / 43</td></tr>
-<tr><td>185/60 R15</td><td class="r">120 / 94 / 69</td><td class="r">7,1 / 7,0 / 5,1</td><td class="r">26 / 42 / 45</td></tr>
-<tr><td>185/65 R15</td><td class="r">110 / 90 / 84</td><td class="r">6,6 / 6,8 / 6,8</td><td class="r">28 / 44 / 47</td></tr>
-<tr><td>175/70 R14</td><td class="r">101 / 122 / 96</td><td class="r">5,5 / 8,2 / 6,9</td><td class="r">25 / 41 / 30</td></tr>
-<tr><td>205/55 R16</td><td class="r">95 / 69 / 55</td><td class="r">9,6 / 6,7 / 6,4</td><td class="r">40 / 36 / 48</td></tr>
-<tr><td>165/70 R13</td><td class="r">35 / 69 / 85</td><td class="r">1,9 / 3,8 / 5,0</td><td class="r">30 / 39 / 47</td></tr>
-<tr><td>265/70 R16</td><td class="r">72 / 46 / 61</td><td class="r">10,0 / 8,1 / 11,1</td><td class="r">29 / 45 / 47</td></tr>
-<tr class="tot"><td>295/80 R22,5 (camión)</td><td class="r">86 / 95 / 81</td><td class="r">35,9 / 38,6 / 34,1</td><td class="r">34 / 25 / 29</td></tr>
-</table></div><p class="note">La 295/80 R22,5 es la de mayor facturación del negocio, con poco margen.</p></div>
-<div class="card"><h3>Por rodado (aro)</h3><div class="tw"><table>
-<tr><th>Aro</th><th class="r">Unidades Sep / Oct / Nov</th><th class="r">Ventas M</th><th class="r">Margen %</th></tr>
-<tr><td>R16</td><td class="r">495 / 306 / 422</td><td class="r">52,8 / 40,1 / 63,7</td><td class="r">30 / 40 / 46</td></tr>
-<tr><td>R22,5</td><td class="r">126 / 132 / 97</td><td class="r">51,0 / 59,0 / 40,5</td><td class="r">31 / 25 / 29</td></tr>
-<tr><td>R15</td><td class="r">535 / 374 / 292</td><td class="r">43,3 / 31,6 / 26,7</td><td class="r">31 / 41 / 46</td></tr>
-<tr><td>R14</td><td class="r">556 / 388 / 476</td><td class="r">32,1 / 26,6 / 32,4</td><td class="r">30 / 41 / 40</td></tr>
-<tr><td>R17</td><td class="r">189 / 119 / 115</td><td class="r">26,7 / 21,5 / 20,9</td><td class="r">31 / 42 / 42</td></tr>
-<tr><td>R13</td><td class="r">291 / 244 / 123</td><td class="r">15,8 / 13,5 / 7,5</td><td class="r">35 / 37 / 44</td></tr>
-<tr><td>R18</td><td class="r">23 / 34 / 19</td><td class="r">5,7 / 7,4 / 4,0</td><td class="r">41 / 35 / 44</td></tr>
-<tr><td>R17,5</td><td class="r">22 / 16 / 15</td><td class="r">6,2 / 3,1 / 3,9</td><td class="r">36 / 11 / 51</td></tr>
-</table></div></div>
-</div>
-
-<div class="card" style="margin-top:14px"><h3>Servicios</h3><div class="tw"><table>
-<tr><th>Servicio</th><th class="r">Unidades Sep / Oct / Nov</th><th class="r">Ventas M Sep / Oct / Nov</th></tr>
-<tr><td>Servicio completo PCR</td><td class="r">91 / 62 / 92</td><td class="r">3,69 / 2,34 / 4,07</td></tr>
-<tr><td>Servicio completo LTR</td><td class="r">54 / 35 / 46</td><td class="r">2,54 / 1,87 / 2,44</td></tr>
-<tr><td>Tren delantero</td><td class="r">27 / 13 / 22</td><td class="r">2,39 / 1,41 / 1,99</td></tr>
-<tr><td>Servicio completo TBR</td><td class="r">13 / 12 / 13</td><td class="r">1,35 / 1,13 / 1,17</td></tr>
-<tr><td>Balanceo PCR</td><td class="r">53 / 46 / 35</td><td class="r">0,53 / 0,52 / 0,53</td></tr>
-<tr><td>Alineación (PCR + TBR)</td><td class="r">11 / 7 / 11</td><td class="r">0,31 / 0,24 / 0,51</td></tr>
-<tr><td>Balanceo (LTR + TBR)</td><td class="r">10 / 16 / 22</td><td class="r">0,29 / 0,28 / 0,56</td></tr>
-</table></div>
-<p class="note">Los servicios no tienen costo cargado, por eso el reporte les asigna margen de 91% a 99%. En pesos son el 5% de las ventas.</p></div>
-
-<div class="grid g2" style="margin-top:14px">
-<div class="card good-b"><h3>Qué se ve</h3><ul>
-<li><b>Menos neumáticos, más caros:</b> las unidades bajan 32% desde septiembre (2.322 → 1.572) y el precio promedio por neumático sube de 107 a 129 mil. Parte del aumento es mix (menos reventa) y parte puede ser precio.</li>
-<li><b>Sunfull sostiene el negocio:</b> es el 72% de las ventas de neumáticos y su margen pasa de 32% a 45%. La mejora general de rentabilidad depende de esta marca.</li>
-<li><b>255/70 R16:</b> pasó de 54 a 155 unidades, con 47% de margen, repartidas entre muchos clientes individuales.</li>
-<li><b>Servicios:</b> se recuperan en noviembre (12,4 M), con servicio completo PCR en 92 unidades.</li>
-</ul></div>
-<div class="card bad-b"><h3>Qué mirar</h3><ul>
-<li><b>Triangle:</b> 18,1 M en octubre y 15,4 M en noviembre con 19% a 22% de margen, vendido sobre todo a empresas y reventa.</li>
-<li><b>Camión R22,5:</b> es el mayor rubro por facturación pero con 25% a 31% de margen, y las ventas bajan de 59,0 a 40,5 M.</li>
-<li><b>175/70 R13:</b> cayó de 256 a 38 unidades; conviene revisar si es falta de stock o falta de demanda.</li>
-<li><b>Costo mal cargado:</b> la cámara CAM-0076 (G13 13C 360) tiene costo de 1.088.429 y se vendió a unos 19.800 la unidad. Resta 2,1 M al margen de noviembre: sin ese error el margen de 1–20 de noviembre sería de 44,3% y no 43,3%.</li>
-</ul></div>
-</div>
-
-</section>
-<section class="s" id="proyeccion">
-<div class="sh"><h2>Total mensual y proyección de noviembre</h2></div>
-
-<div class="grid g2">
-<div class="card"><h3>Ventas por mes (M, sin IVA)</h3><div class="legend"><span><i style="background:var(--m3)"></i>Vendido</span><span><i style="background:#9ec5f4"></i>Proyección base</span></div><div class="chartbox"><canvas id="c4" role="img" aria-label="Total mensual y proyección"></canvas></div></div>
-<div class="card"><h3>Escenarios de noviembre</h3><div class="scroll"><div class="tw"><table>
-<tr><th>Escenario</th><th class="r">Ritmo día hábil</th><th class="r">Ventas</th><th class="r">Margen est.</th></tr>
-<tr><td>Conservador</td><td class="r">10,7 M (última semana)</td><td class="r">290 M</td><td class="r">126 M</td></tr>
-<tr><td><b>Base</b></td><td class="r">12,3 M (10–20 nov)</td><td class="r"><b>298 M</b></td><td class="r"><b>129 M</b></td></tr>
-<tr><td>Optimista</td><td class="r">14,5 M (promedio nov)</td><td class="r">309 M</td><td class="r">134 M</td></tr>
-</table></div></div>
-<p class="note">Vendido a hoy: 223,7 M. Quedan 5 días hábiles (24 al 27 y 30/11), los sábados 21 y 28 y el feriado del lunes 23 (se estima al nivel del 9/11, 6,9 M). El margen estimado aplica el 43,4% de lo que va del mes. Para comparar: septiembre cerró con 423,3 M de ventas y 156,8 M de margen, octubre con 428,0 M y 165,3 M. No incluye un cierre extraordinario de cuentas grandes como el del 27 y 30 de octubre (≈100 M en dos días).</p></div>
-</div>
-
-</section>
-<section class="s alt" id="clientes">
-<div class="sh"><h2>Clientes sin etiqueta con perfil de compra mayorista</h2></div>
-
-<div class="card"><div class="tw"><table>
-<tr><th>Cliente</th><th class="r">Ventas Sep–Nov (M)</th><th class="r">Pedidos</th><th class="r">Neumáticos</th></tr>
-<tr><td>Jorma S.A.</td><td class="r">40,9</td><td class="r">3</td><td class="r">112</td></tr>
-<tr><td>Serving S.R.L.</td><td class="r">13,3</td><td class="r">1</td><td class="r">32</td></tr>
-<tr><td>Panamericana Srl</td><td class="r">10,7</td><td class="r">9</td><td class="r">27</td></tr>
-<tr><td>Transporte Micaela S.A.</td><td class="r">10,3</td><td class="r">2</td><td class="r">26</td></tr>
-<tr><td>Líquidos del Sur S.A.</td><td class="r">7,6</td><td class="r">3</td><td class="r">30</td></tr>
-<tr><td>Paris Autos S.A.</td><td class="r">6,2</td><td class="r">25</td><td class="r">67</td></tr>
-</table></div>
-<p class="note">Son los de mayor facturación entre las empresas sin la etiqueta de reventa. Es una lista para revisar con el equipo comercial: no se modificó nada en Odoo.</p></div>
-
-</section>
-<section class="s" id="cierre">
-<div class="sh"><h2>Cierre: qué dice la comparación con el mes completo</h2><p>Septiembre cerró en 423 millones y octubre en 428; noviembre va 224 millones al 21/11. Qué se puede y qué no se puede concluir de esa diferencia.</p></div>
-
-
-<div class="grid g2">
-<div class="card info-b"><h3>1. El mes todavía no cerró, y octubre se definió en la segunda mitad</h3><ul>
-<li><b>Septiembre:</b> los primeros 20 días fueron el 63% del mes (267 de 423 millones).</li>
-<li><b>Octubre:</b> los primeros 20 días fueron solo el 52% (221 de 428 millones). Los últimos 11 días aportaron 206 millones.</li>
-<li><b>Noviembre:</b> va 220 millones en los primeros 20 días, casi igual que octubre a esta altura. La proyección de 298 millones solo sostiene el ritmo actual. Si noviembre repitiera el patrón de octubre, llegaría a unos 420 millones.</li></ul></div>
-<div class="card info-b"><h3>2. El volumen del mes lo da el cliente empresa y reventa, no el mostrador</h3><ul>
-<li><b>Peso en el total:</b> esos dos segmentos fueron el 83% de las ventas de septiembre y el 82% de octubre. El mostrador fue el 17% (70 y 76 millones).</li>
-<li><b>Ritmo diario de empresas y reventa:</b> baja de 13,2 millones por día en septiembre a 8,3 en noviembre, un 37% menos. Es lo que explica la brecha.</li>
-<li><b>Mostrador:</b> en noviembre ya lleva 82 millones, más que todo octubre (76 millones) y todo septiembre (70), con 9 días por delante. Va a cerrar sobre 100 millones, según nuestra estimación.</li>
-<li><b>Consecuencia:</b> la estrategia de Marketing apunta al 17% del negocio y funciona. No alcanza para compensar una caída en el 80% restante.</li></ul></div>
-<div class="card info-b"><h3>3. Ese 80% depende de pocas operaciones grandes</h3><ul>
-<li><b>Pedidos de 5 millones o más:</b> hubo 8 en septiembre (18% de las ventas) y 8 en octubre (25%). En noviembre hay 2 (5%).</li>
-<li><b>Concentración:</b> los 10 mayores clientes fueron el 39% y el 37% de las ventas de septiembre y octubre, y llevan 25% en noviembre.</li>
-<li><b>Brecha a cubrir:</b> para igualar a octubre, noviembre necesita unos 125 a 130 millones por encima del ritmo actual en la última semana. Eso requiere que vuelvan los pedidos grandes.</li></ul></div>
-<div class="card bad-b"><h3>4. Lo que no se puede afirmar con estos datos</h3><ul>
-<li>No sabemos si cayó la demanda de empresas y reventa o si es solo cuándo compran.</li>
-<li>Noviembre tiene además 2 feriados (el 9 y el 23), unos 2 días hábiles menos que octubre, y eso no explica un 30%.</li></ul>
-<h3 style="margin-top:10px">Dónde mirar esta semana</h3><ul>
-<li><b>Cotizaciones abiertas:</b> hay 283 de noviembre por 198 millones, y 188 millones son de empresas (268 cotizaciones).</li>
-<li><b>Seguimiento:</b> seguir esas cotizaciones antes del cierre es lo que más puede mover el resultado.</li></ul></div>
-</div>
-
-</section>
-<footer>
-  <div><b>Lógica</b> · Optimización de procesos comerciales y operativos</div>
-  <div><a href="https://somoslogica.com.ar">somoslogica.com.ar</a> · San Luis, Argentina</div>
-</footer>
-</main>
-<button class="totop" id="totop" aria-label="Volver arriba">↑</button>
+  </svg><div style="position:relative"><div class="eyebrow">Neumar · Ventas y márgenes · Cierre del trimestre</div>
+<h1>Septiembre - Octubre - Noviembre</h1><p class="lead">Los tres meses completos: ventas por tipo de cliente y por vendedor, margen, medidas, marcas y servicios, y qué explica el resultado de noviembre.</p>
+<div class="meta"><span>Preparado por <b>Lógica</b></span><span>Datos leídos el <b>7 de diciembre de 2026</b></span><span>Importes <b>sin IVA</b></span><span>Fuente <b>pedidos confirmados en Odoo (2.105 pedidos, 3.343 líneas de producto)</b></span></div></div>
+<div class="kpis"><div class="kpi"><div class="l">Ventas del mes (M)</div><div class="v sm">423,3 → 428,0 → 344,6</div><div class="s">Nov vs Oct <span class="dl dn">▼ -19%</span> · vs Sep <span class="dl dn">▼ -19%</span></div></div><div class="kpi"><div class="l">Consumidor final (M)</div><div class="v sm">70,0 → 74,8 → 115,8</div><div class="s">Nov vs Oct <span class="dl up">▲ +55%</span> · incluye Seguros / MELI</div></div><div class="kpi"><div class="l">Empresas y reventa (M)</div><div class="v sm">353,3 → 353,2 → 228,8</div><div class="s">Nov vs Oct <span class="dl dn">▼ -35%</span></div></div><div class="kpi"><div class="l">Margen %</div><div class="v sm">33,5% → 35,2% → 39,7%</div><div class="s">En pesos: 141,6 → 150,7 → 137,0 M</div></div></div></div><section class="s" id="margen"><div class="sh"><h2>Cómo se calcula el margen</h2></div><div class="grid g2"><div class="card"><h3>Fórmula</h3><p style="margin:0 0 8px"><b>Margen = Subtotal sin IVA − (Cantidad × Costo del producto)</b></p><ul>
+<li>El costo es el cargado hoy en la ficha del producto, no el del día de la venta.</li><li>No descuenta comisiones, flete, costo financiero ni impuestos.</li>
+<li>36 de 387 productos vendidos no tienen costo (sobre todo servicios): su margen figura en 100%.</li></ul></div>
+<div class="card bad-b"><h3>Los costos cambiaron el 02/12</h3><ul><li>Al actualizar costos, Odoo recalcula el margen de las ventas pasadas. Ejemplo: 185/60 R15 Sunfull pasó de $39.016 a $42.036 y 195/75 R16 de $64.398 a $69.826.</li>
+<li>Por eso los márgenes de este informe son <b>más bajos que los del corte del 21/11</b>: el 1 al 20 de noviembre daba 43,3% y con el costo de hoy da 40,3%.</li>
+<li>Los tres meses usan el mismo costo, así que se pueden comparar entre sí. Como son costos posteriores a la venta, septiembre es el mes más castigado.</li>
+<li><b>Sigue mal cargada</b> la cámara CAM-0076 (costo $1.088.429): resta $2,1 M a noviembre. Sin esa línea el margen sería cerca de 40,4% y no 39,7%.</li></ul></div></div></section>
+<section class="s alt" id="segmentos"><div class="sh"><h2>Tipos de cliente</h2></div><h3 class="sub">Reglas</h3><ul class="plain"><li><b>Mayorista / Reventa:</b> clientes con la etiqueta «Mayorista/Reventa».</li><li><b>Mostrador:</b> consumidor final sin esa etiqueta; el canal Seguros / MELI / Otros se muestra aparte.</li><li><b>Empresas sin etiqueta de reventa:</b> clientes con CUIT, incluidas las flotas.</li><li>Son las mismas reglas del corte anterior, pero el 25/11 se re-etiquetaron clientes: parte pasó a reventa, y por eso las cifras de 1 a 20 cambian algo (reventa de noviembre: 64,7 → 69,0 M).</li></ul><h3 class="sub">Perfil de cada segmento en noviembre</h3><div class="tw"><table><thead><tr><th>Segmento</th><th class='r'>Clientes</th><th class='r'>Pedidos</th><th class='r'>Ticket prom.</th><th class='r'>Neum. por pedido</th><th class='r'>Margen</th><th class='r'>% de ventas</th></tr></thead><tbody><tr><td class="n">Mostrador (consumidor final, sucursales)</td><td class="r">226</td><td class="r">274</td><td class="r">283 mil</td><td class="r">2,2</td><td class="r">51,8%</td><td class="r">22%</td></tr><tr><td class="n">Consumidor final vía Seguros / MELI / Otros</td><td class="r">74</td><td class="r">79</td><td class="r">485 mil</td><td class="r">2,8</td><td class="r">44,3%</td><td class="r">11%</td></tr><tr><td class="n">Empresas sin etiqueta de reventa</td><td class="r">129</td><td class="r">187</td><td class="r">595 mil</td><td class="r">2,2</td><td class="r">35,7%</td><td class="r">32%</td></tr><tr><td class="n">Mayorista / Reventa</td><td class="r">60</td><td class="r">178</td><td class="r">660 mil</td><td class="r">7,3</td><td class="r">34,1%</td><td class="r">34%</td></tr></tbody></table></div><h3 class="sub">Por las etiquetas nuevas de Odoo</h3><div class="tw"><table><thead><tr><th>Etiqueta</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th><th class='r'>Margen Nov</th></tr></thead><tbody><tr><td class="n">Mayorista / Reventa</td><td class="r">208,5</td><td class="r">183,0</td><td class="r">117,5</td><td class="r"><span class="dl dn">▼ -36%</span></td><td class="r">34,1%</td></tr><tr><td class="n">Flotas</td><td class="r">16,6</td><td class="r">58,1</td><td class="r">31,0</td><td class="r"><span class="dl dn">▼ -47%</span></td><td class="r">38,7%</td></tr><tr><td class="n">Mostrador</td><td class="r">153,0</td><td class="r">136,0</td><td class="r">153,6</td><td class="r"><span class="dl up">▲ +13%</span></td><td class="r">45,1%</td></tr><tr><td class="n">Sin etiqueta</td><td class="r">45,3</td><td class="r">50,9</td><td class="r">42,5</td><td class="r"><span class="dl dn">▼ -17%</span></td><td class="r">36,7%</td></tr></tbody></table></div><p class="note">La etiqueta «Mostrador» se asignó por comportamiento de compra e incluye empresas que compran en el mostrador; no es lo mismo que «consumidor final».</p><h3 class="sub">Por tamaño de operación (neumáticos por pedido)</h3><div class="tw"><table><thead><tr><th>Neumáticos por pedido</th><th class='r'>Ventas Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Pedidos Sep / Oct / Nov</th></tr></thead><tbody><tr><td class="n">Sin neumáticos</td><td class="r">21,9</td><td class="r">15,4</td><td class="r">17,1</td><td class="r">81,0%</td><td class="r">80,2%</td><td class="r">62,9%</td><td class="r">219 / 183 / 180</td></tr><tr><td class="n">1 a 3</td><td class="r">76,1</td><td class="r">80,8</td><td class="r">62,9</td><td class="r">37,2%</td><td class="r">41,3%</td><td class="r">41,2%</td><td class="r">220 / 243 / 201</td></tr><tr><td class="n">4 a 7</td><td class="r">118,7</td><td class="r">130,6</td><td class="r">167,3</td><td class="r">39,2%</td><td class="r">38,8%</td><td class="r">41,0%</td><td class="r">178 / 195 / 288</td></tr><tr><td class="n">8 o más</td><td class="r">206,6</td><td class="r">201,2</td><td class="r">97,4</td><td class="r">23,7%</td><td class="r">27,0%</td><td class="r">32,5%</td><td class="r">77 / 72 / 49</td></tr></tbody></table></div></section>
+<section class="s" id="ventas"><div class="sh"><h2>Ventas y margen por segmento</h2><p>Meses completos, millones de pesos sin IVA.</p></div><div class="grid g2"><div class="card"><h3>Ventas por mes (M)</h3><div class="chartbox"><canvas id="c1" role="img" aria-label="Ventas por segmento"></canvas></div></div><div class="card"><h3>Margen %</h3><div class="chartbox"><canvas id="c2" role="img" aria-label="Margen por segmento"></canvas></div></div></div><div style="margin-top:14px"><div class="tw"><table><thead><tr><th>Segmento</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th><th class='r'>Nov vs Sep</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th></tr></thead><tbody><tr><td class="n">Mostrador (consumidor final, sucursales)</td><td class="r">60,8</td><td class="r">62,3</td><td class="r">77,5</td><td class="r"><span class="dl up">▲ +24%</span></td><td class="r"><span class="dl up">▲ +27%</span></td><td class="r">52,9%</td><td class="r">52,3%</td><td class="r">51,8%</td><td class="r">-0,5 pp</td></tr><tr><td class="n">Consumidor final vía Seguros / MELI / Otros</td><td class="r">9,2</td><td class="r">12,5</td><td class="r">38,3</td><td class="r"><span class="dl up">▲ +206%</span></td><td class="r"><span class="dl up">▲ +316%</span></td><td class="r">47,7%</td><td class="r">45,5%</td><td class="r">44,3%</td><td class="r">-1,2 pp</td></tr><tr><td class="n">Empresas sin etiqueta de reventa</td><td class="r">144,8</td><td class="r">170,2</td><td class="r">111,3</td><td class="r"><span class="dl dn">▼ -35%</span></td><td class="r"><span class="dl dn">▼ -23%</span></td><td class="r">35,9%</td><td class="r">32,1%</td><td class="r">35,7%</td><td class="r">+3,6 pp</td></tr><tr><td class="n">Mayorista / Reventa</td><td class="r">208,5</td><td class="r">183,0</td><td class="r">117,5</td><td class="r"><span class="dl dn">▼ -36%</span></td><td class="r"><span class="dl dn">▼ -44%</span></td><td class="r">25,5%</td><td class="r">31,6%</td><td class="r">34,1%</td><td class="r">+2,5 pp</td></tr><tr class="tot"><td class="n">TOTAL</td><td class="r">423,3</td><td class="r">428,0</td><td class="r">344,6</td><td class="r"><span class="dl dn">▼ -19%</span></td><td class="r"><span class="dl dn">▼ -19%</span></td><td class="r">33,5%</td><td class="r">35,2%</td><td class="r">39,7%</td><td class="r">+4,5 pp</td></tr></tbody></table></div></div><h3 class="sub">Primeros 20 días contra resto del mes</h3><div class="tw"><table><thead><tr><th>Tramo (M)</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th></tr></thead><tbody><tr><td class="n">1 al 20</td><td class="r">267,4</td><td class="r">221,5</td><td class="r">219,9</td></tr><tr><td class="n">21 a fin de mes</td><td class="r">155,9</td><td class="r">206,5</td><td class="r">124,7</td></tr><tr class="tot"><td class="n">Total</td><td class="r">423,3</td><td class="r">428,0</td><td class="r">344,6</td></tr></tbody></table></div></section>
+<section class="s alt" id="mostrador"><div class="sh"><h2>Mostrador antes y después del ChatRoom</h2></div><div class="card" style="margin-bottom:14px"><h3>Pedidos por día en Mostrador</h3><div class="chartbox"><canvas id="c3" role="img" aria-label="Pedidos por día"></canvas></div></div><div class="tw"><table><thead><tr><th>Período</th><th class='r'>Ventas M</th><th class='r'>Pedidos</th><th class='r'>Clientes</th><th class='r'>Días con venta</th><th class='r'>Pedidos / día</th><th class='r'>Ticket</th></tr></thead><tbody><tr><td class="n">Septiembre</td><td class="r">60,8</td><td class="r">214</td><td class="r">169</td><td class="r">26</td><td class="r">8,2</td><td class="r">284 mil</td></tr><tr><td class="n">1 al 15 de octubre (previo)</td><td class="r">29,0</td><td class="r">87</td><td class="r">74</td><td class="r">12</td><td class="r">7,3</td><td class="r">333 mil</td></tr><tr><td class="n">16 al 31 de octubre (implementación)</td><td class="r">33,4</td><td class="r">119</td><td class="r">95</td><td class="r">14</td><td class="r">8,5</td><td class="r">280 mil</td></tr><tr><td class="n">Noviembre (ChatRoom activo)</td><td class="r">77,5</td><td class="r">274</td><td class="r">226</td><td class="r">24</td><td class="r">11,4</td><td class="r">283 mil</td></tr></tbody></table></div><p class="note">Solo consumidor final de sucursales. Pedidos por día: +56% frente al período previo al ChatRoom, con el mismo ticket. En noviembre coinciden ChatRoom, pauta y la promo 4x3, así que la mejora no se puede atribuir a una sola cosa.</p></section>
+<section class="s" id="vendedores"><div class="sh"><h2>Desarrollo por vendedor</h2></div><div class="tw"><table><thead><tr><th>Vendedor</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Margen Nov M</th><th class='r'>Nov CF</th><th class='r'>Nov EMP</th><th class='r'>Nov MAY</th></tr></thead><tbody><tr><td class="n">Mariano Fernández</td><td class="r">153,4</td><td class="r">141,7</td><td class="r">60,8</td><td class="r"><span class="dl dn">▼ -57%</span></td><td class="r">21,9%</td><td class="r">25,9%</td><td class="r">32,5%</td><td class="r">19,8</td><td class="r">1,0</td><td class="r">13,4</td><td class="r">46,3</td></tr><tr><td class="n">Jorge Orozco</td><td class="r">70,8</td><td class="r">64,5</td><td class="r">49,2</td><td class="r"><span class="dl dn">▼ -24%</span></td><td class="r">27,8%</td><td class="r">30,3%</td><td class="r">28,2%</td><td class="r">13,9</td><td class="r">0,9</td><td class="r">25,7</td><td class="r">22,6</td></tr><tr><td class="n">Lautaro Cadelago</td><td class="r">14,2</td><td class="r">21,4</td><td class="r">47,8</td><td class="r"><span class="dl up">▲ +123%</span></td><td class="r">43,8%</td><td class="r">42,3%</td><td class="r">44,1%</td><td class="r">21,1</td><td class="r">38,3</td><td class="r">8,2</td><td class="r">1,2</td></tr><tr><td class="n">Luciano Spagnuolo</td><td class="r">51,7</td><td class="r">49,7</td><td class="r">44,7</td><td class="r"><span class="dl dn">▼ -10%</span></td><td class="r">47,1%</td><td class="r">40,5%</td><td class="r">41,3%</td><td class="r">18,4</td><td class="r">18,3</td><td class="r">25,7</td><td class="r">0,6</td></tr><tr><td class="n">Vendedor de Sucursal 1</td><td class="r">32,6</td><td class="r">43,2</td><td class="r">39,0</td><td class="r"><span class="dl dn">▼ -10%</span></td><td class="r">45,6%</td><td class="r">41,1%</td><td class="r">48,2%</td><td class="r">18,8</td><td class="r">10,1</td><td class="r">26,7</td><td class="r">2,1</td></tr><tr><td class="n">Tomás Palomino</td><td class="r">40,2</td><td class="r">52,2</td><td class="r">35,7</td><td class="r"><span class="dl dn">▼ -32%</span></td><td class="r">40,6%</td><td class="r">40,0%</td><td class="r">39,4%</td><td class="r">14,1</td><td class="r">8,3</td><td class="r">2,9</td><td class="r">24,5</td></tr><tr><td class="n">Gonzalo Gatica</td><td class="r">38,3</td><td class="r">26,5</td><td class="r">25,6</td><td class="r"><span class="dl dn">▼ -3%</span></td><td class="r">42,9%</td><td class="r">50,6%</td><td class="r">52,4%</td><td class="r">13,4</td><td class="r">20,5</td><td class="r">2,2</td><td class="r">2,8</td></tr><tr><td class="n">Rodrigo Aime</td><td class="r">8,5</td><td class="r">12,2</td><td class="r">18,5</td><td class="r"><span class="dl up">▲ +52%</span></td><td class="r">35,2%</td><td class="r">36,5%</td><td class="r">37,5%</td><td class="r">6,9</td><td class="r">1,8</td><td class="r">4,2</td><td class="r">12,5</td></tr><tr><td class="n">Rodrigo Cozzolino</td><td class="r">0,0</td><td class="r">3,1</td><td class="r">12,0</td><td class="r"><span class="dl up">▲ +287%</span></td><td class="r">n/d</td><td class="r">52,5%</td><td class="r">42,9%</td><td class="r">5,1</td><td class="r">6,1</td><td class="r">0,9</td><td class="r">5,0</td></tr><tr><td class="n">Vendedor Sucursal 2</td><td class="r">13,6</td><td class="r">13,4</td><td class="r">11,6</td><td class="r"><span class="dl dn">▼ -13%</span></td><td class="r">52,4%</td><td class="r">53,1%</td><td class="r">47,6%</td><td class="r">5,5</td><td class="r">10,4</td><td class="r">1,2</td><td class="r">0,0</td></tr></tbody></table></div><p class="note">CF = consumidor final, EMP = empresas sin etiqueta, MAY = reventa. «Vendedor de Sucursal 1» y «Vendedor Sucursal 2» son usuarios compartidos. La baja de Mariano (−80,9 M frente a octubre) es casi igual a la caída total del mes (−83,4 M); Lautaro más que duplica, apoyado en consumidor final.</p></section>
+<section class="s alt" id="productos"><div class="sh"><h2>Medidas, servicios y marcas</h2></div><h3 class="sub">Por tipo de producto</h3><div class="tw"><table><thead><tr><th>Tipo</th><th class='r'>Ventas Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Unidades Sep / Oct / Nov</th></tr></thead><tbody><tr><td class="n">Neumáticos</td><td class="r">395,5</td><td class="r">406,2</td><td class="r">320,5</td><td class="r">30,0%</td><td class="r">32,7%</td><td class="r">37,3%</td><td class="r">3.325 / 2.940 / 2.546</td></tr><tr><td class="n">Servicios</td><td class="r">17,2</td><td class="r">15,0</td><td class="r">15,8</td><td class="r">99,9%</td><td class="r">99,8%</td><td class="r">99,8%</td><td class="r">438 / 429 / 379</td></tr><tr><td class="n">Repuestos y accesorios</td><td class="r">5,7</td><td class="r">4,8</td><td class="r">6,1</td><td class="r">47,2%</td><td class="r">39,1%</td><td class="r">5,0%</td><td class="r">103 / 89 / 97</td></tr><tr><td class="n">Otros (precurados y varios)</td><td class="r">4,9</td><td class="r">2,0</td><td class="r">2,2</td><td class="r">62,0%</td><td class="r">51,7%</td><td class="r">61,5%</td><td class="r">29 / 10 / 18</td></tr></tbody></table></div><h3 class="sub">Marcas (neumáticos)</h3><div class="tw"><table><thead><tr><th>Marca</th><th class='r'>Ventas M Sep / Oct / Nov</th><th class='r'>Unidades</th><th class='r'>Margen %</th></tr></thead><tbody><tr><td class="n">Sunfull</td><td class="r">313,8 / 290,4 / 245,4</td><td class="r">2.866 / 2.467 / 2.157</td><td class="r">31 / 34 / 39</td></tr><tr><td class="n">Triangle</td><td class="r">8,0 / 28,8 / 18,5</td><td class="r">24 / 77 / 44</td><td class="r">27 / 20 / 22</td></tr><tr><td class="n">Bridgestone</td><td class="r">16,3 / 25,7 / 7,4</td><td class="r">52 / 64 / 33</td><td class="r">31 / 32 / 37</td></tr><tr><td class="n">Atrezzo</td><td class="r">1,1 / 0,8 / 6,5</td><td class="r">14 / 10 / 89</td><td class="r">35 / 38 / 29</td></tr><tr><td class="n">Sailun</td><td class="r">9,5 / 12,9 / 5,5</td><td class="r">108 / 107 / 45</td><td class="r">29 / 30 / 23</td></tr><tr><td class="n">Mirage</td><td class="r">0,7 / 3,9 / 4,7</td><td class="r">4 / 22 / 32</td><td class="r">33 / 42 / 41</td></tr><tr><td class="n">Firestone</td><td class="r">5,1 / 8,3 / 4,6</td><td class="r">34 / 28 / 20</td><td class="r">25 / 36 / 47</td></tr><tr><td class="n">Zetum</td><td class="r">9,6 / 7,2 / 2,4</td><td class="r">24 / 18 / 6</td><td class="r">22 / 21 / 19</td></tr><tr><td class="n">Firemax</td><td class="r">9,8 / 2,4 / 1,1</td><td class="r">114 / 28 / 12</td><td class="r">32 / 36 / 35</td></tr><tr><td class="n">Otras / sin marca en el nombre</td><td class="r">21,7 / 25,8 / 24,4</td><td class="r">85 / 119 / 108</td><td class="r">27 / 32 / 34</td></tr></tbody></table></div><h3 class="sub">Marca por tipo de cliente (noviembre)</h3><div class="tw"><table><thead><tr><th>Marca</th><th class='r'>Consumidor final</th><th class='r'>Empresas</th><th class='r'>Reventa</th></tr></thead><tbody><tr><td class="n">Sunfull</td><td class="r">83,8 M · 45%</td><td class="r">62,5 M · 37%</td><td class="r">99,1 M · 35%</td></tr><tr><td class="n">Triangle</td><td class="r">1,0 M · 32%</td><td class="r">14,1 M · 22%</td><td class="r">3,4 M · 20%</td></tr><tr><td class="n">Bridgestone</td><td class="r">5,2 M · 41%</td><td class="r">2,2 M · 26%</td><td class="r">—</td></tr><tr><td class="n">Atrezzo</td><td class="r">2,8 M · 33%</td><td class="r">0,2 M · 14%</td><td class="r">3,5 M · 27%</td></tr><tr><td class="n">Sailun</td><td class="r">0,3 M · 50%</td><td class="r">2,9 M · 28%</td><td class="r">2,3 M · 14%</td></tr></tbody></table></div><h3 class="sub">Medidas más vendidas</h3><div class="tw"><table><thead><tr><th>Medida</th><th class='r'>Unidades Sep / Oct / Nov</th><th class='r'>Ventas M</th><th class='r'>Margen %</th></tr></thead><tbody><tr><td class="n">175/65 R14</td><td class="r">387 / 301 / 331</td><td class="r">21,4 / 19,1 / 21,0</td><td class="r">25 / 38 / 38</td></tr><tr><td class="n">255/70 R16</td><td class="r">83 / 67 / 226</td><td class="r">11,6 / 11,9 / 39,0</td><td class="r">30 / 44 / 43</td></tr><tr><td class="n">185/65 R14</td><td class="r">103 / 89 / 186</td><td class="r">7,1 / 6,6 / 12,7</td><td class="r">34 / 38 / 39</td></tr><tr><td class="n">165/70 R13</td><td class="r">47 / 131 / 137</td><td class="r">2,6 / 7,4 / 7,9</td><td class="r">31 / 38 / 41</td></tr><tr><td class="n">185/60 R15</td><td class="r">186 / 158 / 135</td><td class="r">11,5 / 11,6 / 10,2</td><td class="r">27 / 38 / 41</td></tr><tr><td class="n">295/80 R22,5 (camión)</td><td class="r">192 / 253 / 130</td><td class="r">78,7 / 101,5 / 53,7</td><td class="r">28 / 24 / 26</td></tr><tr><td class="n">175/70 R14</td><td class="r">157 / 220 / 123</td><td class="r">9,2 / 14,2 / 8,6</td><td class="r">29 / 37 / 31</td></tr><tr><td class="n">185/65 R15</td><td class="r">147 / 116 / 120</td><td class="r">9,6 / 8,8 / 9,9</td><td class="r">31 / 41 / 45</td></tr><tr><td class="n">185/70 R14</td><td class="r">80 / 99 / 96</td><td class="r">5,7 / 7,1 / 6,7</td><td class="r">36 / 35 / 37</td></tr><tr><td class="n">265/70 R16</td><td class="r">111 / 78 / 82</td><td class="r">16,7 / 14,1 / 15,2</td><td class="r">30 / 40 / 44</td></tr><tr><td class="n">195/65 R15</td><td class="r">43 / 39 / 75</td><td class="r">4,3 / 3,5 / 6,7</td><td class="r">37 / 43 / 45</td></tr><tr><td class="n">205/55 R16</td><td class="r">134 / 151 / 63</td><td class="r">13,2 / 14,7 / 7,1</td><td class="r">36 / 35 / 44</td></tr><tr><td class="n">175/70 R13</td><td class="r">337 / 295 / 42</td><td class="r">18,5 / 16,5 / 2,8</td><td class="r">34 / 35 / 38</td></tr></tbody></table></div><h3 class="sub">Por rodado (aro)</h3><div class="tw"><table><thead><tr><th>Aro</th><th class='r'>Unidades Sep / Oct / Nov</th><th class='r'>Ventas M</th><th class='r'>Margen %</th></tr></thead><tbody><tr><td class="n">R16</td><td class="r">665 / 563 / 627</td><td class="r">76,6 / 71,9 / 93,3</td><td class="r">30 / 38 / 42</td></tr><tr><td class="n">R22,5</td><td class="r">257 / 365 / 158</td><td class="r">104,7 / 150,3 / 64,5</td><td class="r">28 / 25 / 26</td></tr><tr><td class="n">R15</td><td class="r">796 / 541 / 590</td><td class="r">68,2 / 46,9 / 54,2</td><td class="r">31 / 39 / 41</td></tr><tr><td class="n">R14</td><td class="r">805 / 737 / 756</td><td class="r">48,6 / 49,0 / 50,7</td><td class="r">30 / 37 / 37</td></tr><tr><td class="n">R17</td><td class="r">259 / 200 / 166</td><td class="r">37,7 / 34,2 / 27,3</td><td class="r">31 / 38 / 38</td></tr><tr><td class="n">R13</td><td class="r">384 / 426 / 179</td><td class="r">21,1 / 23,9 / 10,8</td><td class="r">34 / 36 / 40</td></tr><tr><td class="n">R18</td><td class="r">34 / 49 / 29</td><td class="r">7,7 / 11,3 / 8,8</td><td class="r">38 / 37 / 32</td></tr><tr><td class="n">R17,5</td><td class="r">31 / 25 / 18</td><td class="r">8,5 / 5,6 / 4,7</td><td class="r">36 / 25 / 47</td></tr></tbody></table></div><h3 class="sub">Servicios</h3><div class="tw"><table><thead><tr><th>Servicio</th><th class='r'>Unidades Sep / Oct / Nov</th><th class='r'>Ventas M</th></tr></thead><tbody><tr><td class="n">Servicio completo PCR</td><td class="r">128 / 110 / 130</td><td class="r">5,18 / 4,15 / 6,02</td></tr><tr><td class="n">Servicio completo LTR</td><td class="r">75 / 62 / 53</td><td class="r">3,60 / 3,21 / 2,89</td></tr><tr><td class="n">Tren delantero</td><td class="r">37 / 29 / 30</td><td class="r">3,54 / 2,86 / 2,69</td></tr><tr><td class="n">Servicio completo TBR</td><td class="r">17 / 19 / 15</td><td class="r">1,76 / 1,85 / 1,32</td></tr><tr><td class="n">Balanceo PCR</td><td class="r">63 / 65 / 38</td><td class="r">0,64 / 0,66 / 0,62</td></tr><tr><td class="n">Balanceo LTR + TBR</td><td class="r">16 / 24 / 24</td><td class="r">0,62 / 0,65 / 0,62</td></tr><tr><td class="n">Alineación (PCR, LTR y TBR)</td><td class="r">20 / 17 / 18</td><td class="r">0,62 / 0,58 / 0,75</td></tr></tbody></table></div><div class="grid g2" style="margin-top:14px"><div class="card"><h3>Qué se ve</h3><ul><li><b>255/70 R16</b> pasó de 67 a 226 unidades y es la segunda medida del mes, con 43% de margen.</li><li><b>R16</b> es el aro que más factura en noviembre (93,3 M).</li><li><b>Sunfull</b> es el 77% de las ventas de neumáticos y su margen sube de 31% a 39%.</li></ul></div><div class="card bad-b"><h3>Qué mirar</h3><ul><li><b>Camión R22,5:</b> de 150,3 a 64,5 M. Es la mayor parte de la caída del mes.</li><li><b>175/70 R13:</b> de 295 a 42 unidades; revisar si es falta de stock o de demanda.</li><li><b>Triangle:</b> margen de 22%, vendido sobre todo a empresas.</li></ul></div></div></section>
+<section class="s" id="proyeccion"><div class="sh"><h2>Noviembre contra la proyección</h2></div><div class="card" style="margin-bottom:14px"><h3>Ventas por mes (M)</h3><div class="chartbox"><canvas id="c4" role="img" aria-label="Ventas por mes contra proyección"></canvas></div></div><div class="tw"><table><thead><tr><th>Escenario proyectado el 21/11</th><th class='r'>Ventas</th><th class='r'>Real</th><th class='r'>Diferencia</th></tr></thead><tbody><tr><td class="n">Conservador</td><td class="r">290 M</td><td class="r">344,6 M</td><td class="r">+54,6 M</td></tr><tr><td class="n">Base</td><td class="r">298 M</td><td class="r">344,6 M</td><td class="r">+46,6 M</td></tr><tr><td class="n">Optimista</td><td class="r">309 M</td><td class="r">344,6 M</td><td class="r">+35,6 M</td></tr></tbody></table></div><p class="note">Noviembre cerró por encima del escenario optimista: del 24 al 30 se vendieron unos 121 M. No alcanzó el patrón de octubre (unos 420 M). La estimación para consumidor final («sobre 100 M») se cumplió: 115,8 M.</p></section>
+<section class="s alt" id="clientes"><div class="sh"><h2>Clientes</h2></div><h3 class="sub">Dónde cayeron las ventas</h3><div class="tw"><table><thead><tr><th>Cliente</th><th class='r'>Sep M</th><th class='r'>Oct M</th><th class='r'>Nov M</th></tr></thead><tbody><tr><td class="n">Jorma S.A.</td><td class="r">0,3</td><td class="r">40,6</td><td class="r">0,0</td></tr><tr><td class="n">Franco Cantero</td><td class="r">33,9</td><td class="r">34,6</td><td class="r">14,5</td></tr><tr><td class="n">Serving S.R.L.</td><td class="r">0,0</td><td class="r">13,3</td><td class="r">0,0</td></tr><tr><td class="n">Estado Provincia de San Luis</td><td class="r">0,0</td><td class="r">8,5</td><td class="r">0,0</td></tr><tr><td class="n">Transporte Arce Hnos S.A.</td><td class="r">0,0</td><td class="r">5,9</td><td class="r">0,0</td></tr><tr><td class="n">Gustavo Eloy Arco</td><td class="r">0,0</td><td class="r">5,7</td><td class="r">0,0</td></tr></tbody></table></div><p class="note">Solo Jorma y Franco Cantero explican unos 60,7 M de los 83,4 M de diferencia contra octubre.</p><h3 class="sub">Clientes sin etiqueta con mayor facturación (Sep a Nov)</h3><div class="tw"><table><thead><tr><th>Cliente</th><th class='r'>Ventas M</th><th class='r'>Pedidos</th><th class='r'>Neumáticos</th></tr></thead><tbody><tr><td class="n">Serving S.R.L.</td><td class="r">13,3</td><td class="r">1</td><td class="r">32</td></tr><tr><td class="n">Miguel Ángel Ojeda</td><td class="r">10,6</td><td class="r">72</td><td class="r">55</td></tr><tr><td class="n">Transporte Micaela S.A.</td><td class="r">10,3</td><td class="r">2</td><td class="r">26</td></tr><tr><td class="n">Gonzalo Tobías Martínez</td><td class="r">10,0</td><td class="r">3</td><td class="r">24</td></tr><tr><td class="n">Estado Provincia de San Luis</td><td class="r">8,5</td><td class="r">1</td><td class="r">12</td></tr><tr><td class="n">Vialmaq SAS</td><td class="r">8,2</td><td class="r">2</td><td class="r">21</td></tr></tbody></table></div><p class="note">Lista para revisar con el equipo comercial y etiquetar. No se modificó nada en Odoo.</p></section>
+<section class="s" id="cierre"><div class="sh"><h2>Cierre del trimestre</h2></div><div class="grid g2">
+<div class="card info-b"><h3>1. Noviembre cerró 19% abajo</h3><ul><li>344,6 M contra 428,0 M en octubre y 423,3 M en septiembre.</li><li>En los primeros 20 días iba igual que octubre; la diferencia se abrió al final: 124,7 M contra 206,5 M.</li><li>Tuvo 2 feriados (9 y 23). Los pedidos fueron 718, contra 693 en octubre.</li></ul></div>
+<div class="card info-b"><h3>2. El mostrador creció</h3><ul><li>Consumidor final: 115,8 M, 34% de las ventas (octubre: 17%).</li><li>Mostrador de sucursales: 274 pedidos y 226 clientes, los más altos del trimestre.</li><li>Margen total de 39,7%, el mejor de los tres meses.</li></ul></div>
+<div class="card bad-b"><h3>3. Empresas y reventa no acompañaron</h3><ul><li>De 353,2 a 228,8 M (−35%). Por día hábil con ventas: 16,1 → 16,8 → 11,4 M.</li><li>Pedidos de 5 M o más: 8 → 8 → 4, y pasan de 25% a 9% de las ventas.</li><li>Los 10 mayores clientes: 39% → 37% → 26%.</li></ul></div>
+<div class="card info-b"><h3>4. El mix mejora el margen, no los pesos</h3><ul><li>Se vende menos al segmento de menor margen, y el porcentaje sube.</li><li>En pesos el margen baja de 150,7 a 137,0 M.</li><li>No se puede afirmar si cayó la demanda de empresas o si cambió el momento de compra.</li></ul></div>
+<div class="card info-b"><h3>Qué hacer en diciembre</h3><ul><li><b>Presupuestos abiertos:</b> 312 creados en noviembre siguen sin confirmar, por 215,7 M.</li><li><b>Cuentas grandes:</b> visitar las que no repitieron compra.</li><li><b>Costos:</b> corregir CAM-0076 y completar los productos sin costo.</li></ul></div></div></section>
+<footer><div><b>Lógica</b> · Optimización de procesos comerciales y operativos</div><div><a href="https://somoslogica.com.ar">somoslogica.com.ar</a> · San Luis, Argentina</div></footer></main><button class="totop" id="totop" aria-label="Volver arriba">↑</button>
 <script>
 
 const cs=getComputedStyle(document.documentElement);const V=n=>cs.getPropertyValue(n).trim();const C={m1:V('--gray')||'#C4C4C4',m2:'#66BBD3',m3:V('--teal')||'#0094BA',ink:V('--muted')||'#62666C',grid:V('--line')||'#E2E2E1',txt:V('--ink')||'#2A2A2E'};
@@ -511,20 +254,14 @@ Chart.defaults.font.family='Poppins,system-ui,sans-serif';Chart.defaults.color=C
 const fmt=v=>v.toLocaleString('es-AR',{maximumFractionDigits:1});
 const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:C.grid}}}};
 const lab={id:'lab',afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.fillStyle=C.txt;x.font='600 11px Poppins';x.textAlign='center';ch.data.datasets.forEach((d,i)=>{ch.getDatasetMeta(i).data.forEach((b,j)=>{if(d.noLabel)return;x.fillText(fmt(d.data[j]),b.x,b.y-4)})});x.restore()}};
-const L=['Mostrador','Cons. final Seguros/MELI','Empresas sin etiqueta','Mayorista / Reventa'];
+const L=['Mostrador','Seguros/MELI','Empresas','Reventa'];
+const leg={...base,plugins:{...base.plugins,legend:{display:true}}};
 new Chart(c1,{type:'bar',plugins:[lab],data:{labels:L,datasets:[
-{label:'1–20 Sep',data:[40.8,2.3,87.5,136.8],backgroundColor:C.m1,borderRadius:3},
-{label:'1–20 Oct',data:[36.7,8.5,79.5,96.7],backgroundColor:C.m2,borderRadius:3},
-{label:'1–20 Nov',data:[55.1,24.4,75.7,64.7],backgroundColor:C.m3,borderRadius:3}]},options:base});
-new Chart(c2,{type:'bar',plugins:[lab],data:{labels:[...L,'Total'],datasets:[
-{label:'Sep',data:[52.5,49.7,40.4,25.8,34.8],backgroundColor:C.m1,borderRadius:3},
-{label:'Oct',data:[50.3,49.0,36.6,33.8,38.2],backgroundColor:C.m2,borderRadius:3},
-{label:'Nov',data:[53.9,48.2,39.1,37.4,43.3],backgroundColor:C.m3,borderRadius:3}]},options:{...base,plugins:{...base.plugins,tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)+'%'}}}}});
-new Chart(c3,{type:'bar',plugins:[lab],data:{labels:['1–20 Sep','1–15 Oct (previo)','16–31 Oct (implem.)','1–20 Nov (100%)'],datasets:[{label:'Pedidos por día',data:[8.5,7.3,8.4,11.6],backgroundColor:[C.m1,C.m2,C.m2,C.m3],borderRadius:3}]},options:base});
-new Chart(c4,{type:'bar',plugins:[lab],data:{labels:['Septiembre','Octubre','Noviembre'],datasets:[
-{label:'Vendido',data:[423.3,428.0,223.7],backgroundColor:C.m3,borderRadius:3,stack:'a'},
-{label:'Proyección base',data:[0,0,74.6],backgroundColor:'#9FD6E6',borderRadius:3,stack:'a',noLabel:true}]},
-options:{...base,scales:{x:{stacked:true,grid:{display:false}},y:{stacked:true,beginAtZero:true,grid:{color:C.grid}}}}});
+{label:'Sep',data:[60.8,9.2,144.8,208.5],backgroundColor:C.m1,borderRadius:3},{label:'Oct',data:[62.3,12.5,170.2,183.0],backgroundColor:C.m2,borderRadius:3},{label:'Nov',data:[77.5,38.3,111.3,117.5],backgroundColor:C.m3,borderRadius:3}]},options:leg});
+new Chart(c2,{type:'bar',data:{labels:[...L,'Total'],datasets:[
+{label:'Sep',data:[52.9,47.7,35.9,25.5,33.5],backgroundColor:C.m1,borderRadius:3},{label:'Oct',data:[52.3,45.5,32.1,31.6,35.2],backgroundColor:C.m2,borderRadius:3},{label:'Nov',data:[51.8,44.3,35.7,34.1,39.7],backgroundColor:C.m3,borderRadius:3}]},options:leg});
+new Chart(c3,{type:'bar',plugins:[lab],data:{labels:['Septiembre','1–15 Oct','16–31 Oct','Noviembre'],datasets:[{label:'Pedidos por día',data:[8.2,7.3,8.5,11.4],backgroundColor:[C.m1,C.m2,C.m2,C.m3],borderRadius:3}]},options:base});
+new Chart(c4,{type:'bar',plugins:[lab],data:{labels:['Septiembre','Octubre','Nov (proyección 21/11)','Nov (real)'],datasets:[{label:'Ventas',data:[423.3,428.0,298,344.6],backgroundColor:[C.m1,C.m2,'#9FD6E6',C.m3],borderRadius:3}]},options:base});
 
 (function(){
   var links=document.querySelectorAll('#nav a'),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
