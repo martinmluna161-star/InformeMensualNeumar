@@ -1,278 +1,385 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neumar · Ventas Septiembre - Octubre - Noviembre 2026</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neumar ventas trimestre</title>
+<meta name="claude:search" content="Análisis trimestral de ventas y márgenes de un distribuidor de neumáticos, anexo del informe de cierre mensual. Muestra conclusiones, ventas, margen y ganancia por segmento, perfil de clientes, mostrador, vendedores, medidas, marcas, servicios y clientes, con tablas y barras.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* Layout: informe de cierre en una columna, navegación fija arriba, secciones con fondo alternado.
-   Branding Lógica: turquesa #0094BA, carbón #2A2A2E, gris #E2E2E1, Poppins, círculos y diagonal de portada. */
-:root{
-  --bg:#F5F8F9; --surface:#FFFFFF; --ink:#2A2A2E; --muted:#62666C; --line:#E2E2E1;
-  --on-teal:#FFFFFF; --teal:#0094BA; --teal-text:#00718F; --teal-soft:#DCEFF5; --gray:#C4C4C4;
-  --ok:#1F7A52; --ok-soft:#DDF1E6; --warn:#8A5A00; --warn-soft:#FBEFD2;
-  --info:#00718F; --info-soft:#DCEFF5;
-  --font:'Poppins',system-ui,-apple-system,'Segoe UI',sans-serif;
-  color-scheme:light;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --bg:#111416; --surface:#1A1E21; --ink:#ECEFF1; --muted:#9AA3AA; --line:#2B3236;
-  --on-teal:#06222B; --teal:#2BB8DC; --teal-text:#5FD0EC; --teal-soft:#10323D; --gray:#4A5258;
-  --ok:#5FD39B; --ok-soft:#14332A; --warn:#F0C060; --warn-soft:#3A2D10;
-  --info:#5FD0EC; --info-soft:#10323D; color-scheme:dark; } }
-:root[data-theme="dark"]{
-  --bg:#111416; --surface:#1A1E21; --ink:#ECEFF1; --muted:#9AA3AA; --line:#2B3236;
-  --on-teal:#06222B; --teal:#2BB8DC; --teal-text:#5FD0EC; --teal-soft:#10323D; --gray:#4A5258;
-  --ok:#5FD39B; --ok-soft:#14332A; --warn:#F0C060; --warn-soft:#3A2D10;
-  --info:#5FD0EC; --info-soft:#10323D; color-scheme:dark; }
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.6;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
-h1,h2,h3,h4{text-wrap:balance;line-height:1.2;margin:0}
-p{margin:0}
-a{color:var(--teal-text)}
-:focus-visible{outline:2px solid var(--teal);outline-offset:2px;border-radius:4px}
-.num{font-variant-numeric:tabular-nums}
-.wrap{max-width:1080px;margin:0 auto}
-
-/* Header */
-.top{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);
-  margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:56px}
-.brand{font-weight:700;font-size:18px;letter-spacing:-.01em;white-space:nowrap}
-.brand b{color:var(--teal)}
-.brand small{font-weight:500;color:var(--muted);font-size:12px;margin-left:8px;letter-spacing:.02em}
-nav{display:flex;gap:4px;overflow-x:auto;min-width:0;flex:1;scrollbar-width:none}
-nav::-webkit-scrollbar{display:none}
-nav a{white-space:nowrap;text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;padding:8px 12px;border-radius:999px}
-nav a:hover{color:var(--ink)}
-nav a.on{background:var(--teal-soft);color:var(--teal-text);font-weight:600}
-@media (max-width:640px){.brand small{display:none}}
-
-/* CTA avances de noviembre */
-.cta{display:inline-flex;align-items:center;gap:8px;background:var(--teal);color:var(--on-teal);text-decoration:none;font-weight:600;font-size:14px;padding:12px 22px;border-radius:999px}
-.cta:hover{filter:brightness(1.08)}
-.cta:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.hero .cta{margin-top:24px}
-.callout.cta-box{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
-
-/* Hero */
-.hero{position:relative;overflow:hidden;padding:56px 0 44px}
-.hero .deco{position:absolute;right:-90px;top:-40px;width:460px;max-width:70vw;pointer-events:none;opacity:.95}
-.eyebrow{font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-text)}
-.hero h1{font-size:clamp(34px,6vw,58px);font-weight:700;letter-spacing:-.02em;margin:12px 0 14px;max-width:14ch}
-.hero .lead{max-width:56ch;color:var(--muted);font-size:17px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;font-size:13px;color:var(--muted)}
-.meta span b{color:var(--ink);font-weight:600}
-.kpis{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:36px}
-.kpi{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px}
-.kpi .v{font-size:32px;font-weight:700;letter-spacing:-.02em;line-height:1.1}
-.kpi .l{font-size:13px;color:var(--muted);margin-top:6px}
-.kpi .d{font-size:12px;font-weight:600;margin-top:8px;display:inline-block;padding:2px 9px;border-radius:999px}
-.d.up{background:var(--ok-soft);color:var(--ok)} .d.flat{background:var(--info-soft);color:var(--info)}
-
-/* Sections */
-section.s{padding:56px 0;border-top:1px solid var(--line)}
-section.alt{background:var(--surface);margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.sh{display:grid;gap:8px;margin-bottom:28px;max-width:68ch}
-.sh h2{font-size:clamp(26px,4vw,34px);font-weight:700;letter-spacing:-.015em}
-.sh p{color:var(--muted)}
-h3{font-size:18px;font-weight:600}
-.sub{margin:30px 0 12px}
-
-/* Messages */
-.msgs{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.msg{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-.msg h3{margin-bottom:8px}
-.msg p{color:var(--muted);font-size:14px}
-.msg .tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.tag.g{color:var(--ok)} .tag.t{color:var(--teal-text)}
-
-/* Chips / filters */
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.chip{font:inherit;font-size:13px;font-weight:500;border:1px solid var(--line);background:var(--surface);color:var(--muted);padding:7px 14px;border-radius:999px;cursor:pointer}
-.chip:hover{border-color:var(--teal);color:var(--ink)}
-.chip[aria-pressed="true"],.chip[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff;font-weight:600}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .chip[aria-pressed="true"],:root:not([data-theme="light"]) .chip[aria-selected="true"]{color:#06222B}}
-:root[data-theme="dark"] .chip[aria-pressed="true"],:root[data-theme="dark"] .chip[aria-selected="true"]{color:#06222B}
-.st{display:inline-block;font-size:11px;font-weight:600;padding:3px 10px;border-radius:999px;white-space:nowrap}
-.st.hecho{background:var(--ok-soft);color:var(--ok)} .st.curso{background:var(--warn-soft);color:var(--warn)}
-.st.prox{background:var(--info-soft);color:var(--info)}
-
-/* Work list */
-.work{display:grid;gap:10px}
-.item{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 18px;display:grid;grid-template-columns:1fr auto;gap:4px 16px;align-items:start}
-section.alt .item{background:var(--bg)}
-.item h4{font-size:15px;font-weight:600}
-.item p{grid-column:1;color:var(--muted);font-size:13.5px}
-.item .st{grid-row:1;grid-column:2}
-.group{font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:22px 0 4px}
-.item[hidden],.group[hidden]{display:none}
-
-/* Tabs */
-.tabs{display:flex;gap:8px;overflow-x:auto;margin-bottom:22px;padding-bottom:4px}
-.tabs .chip{white-space:nowrap}
-.panel[hidden]{display:none}
-
-/* Tables */
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
-table{border-collapse:collapse;width:100%;min-width:520px;font-size:13.5px}
-th{font-size:11.5px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:12px 14px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums;vertical-align:middle}
-tr:last-child td{border-bottom:0}
-td.r,th.r{text-align:right}
-td.n{font-weight:500}
-.bar{display:flex;align-items:center;gap:10px;min-width:150px}
-.bar i{display:block;height:8px;border-radius:4px;background:var(--teal);min-width:2px}
-.bar i.g{background:var(--gray)}
-.bar span{font-size:13px;white-space:nowrap}
-tr.tot td{font-weight:600;background:var(--bg)}
-.note{margin-top:14px;font-size:13px;color:var(--muted);max-width:75ch}
-
-/* Charts */
-.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
-section.alt .card{background:var(--bg)}
-.card h3{margin-bottom:4px} .card .cap{font-size:13px;color:var(--muted);margin-bottom:16px}
-.hb{display:grid;gap:12px}
-.hb .row{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center;font-size:13px}
-.hb .track{background:var(--line);border-radius:6px;height:26px;position:relative;overflow:hidden}
-.hb .fill{height:100%;background:var(--teal);border-radius:6px;display:flex;align-items:center;justify-content:flex-end;padding-right:8px;color:#fff;font-size:12px;font-weight:600;min-width:42px}
-.hb .fill.g{background:var(--gray);color:var(--ink)}
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .hb .fill{color:#06222B}}
-:root[data-theme="dark"] .hb .fill{color:#06222B}
-.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:22px}
-.mini div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-section.alt .mini div{background:var(--bg)}
-.mini b{display:block;font-size:24px;font-weight:700;letter-spacing:-.01em}
-.mini span{font-size:12.5px;color:var(--muted)}
-
-/* Callout */
-.callout{border-radius:12px;padding:16px 18px;margin-top:18px;font-size:14px;max-width:78ch;background:var(--teal-soft);color:var(--ink)}
-.callout b{font-weight:600}
-
-/* Goals */
-.goals{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.goal{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start}
-section.alt .goal{background:var(--bg)}
-.goal h3{font-size:18px}
-.goal .why{font-size:13.5px;color:var(--muted)}
-.met{display:grid;gap:8px}
-.met div{display:grid;grid-template-columns:1fr auto auto auto;gap:8px;align-items:baseline;font-size:13px;border-top:1px solid var(--line);padding-top:8px}
-.met .k{color:var(--ink)} .met .a{color:var(--muted)} .met .arr{color:var(--teal)} .met .t{font-weight:700;color:var(--teal-text)}
-.pr{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--teal-text)}
-
-/* Agreements */
-.agree{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.agree .card ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px;font-size:14px;color:var(--muted)}
-.agree .card li{display:grid;grid-template-columns:22px 1fr;gap:8px}
-.agree .card li b{color:var(--ink);font-weight:600}
-.agree .ck{color:var(--ok);font-weight:700}
-.agree .ar{color:var(--teal);font-weight:700}
-
-ul.plain{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--muted)}
-ul.plain b{color:var(--ink);font-weight:600}
-
-footer{padding:40px 0 56px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
-footer b{color:var(--ink)}
-.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--teal-text);font-size:18px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s;z-index:25}
-.totop.show{opacity:1;pointer-events:auto}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.totop{transition:none}}
-
-/* Análisis de ventas: componentes propios con los mismos tokens */
-.hero h1{max-width:none}
-.back{margin-left:auto;white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;color:var(--teal-text);padding:8px 12px;border-radius:999px;background:var(--teal-soft)}
-.grid{display:grid;gap:14px}.g2{grid-template-columns:repeat(auto-fit,minmax(340px,1fr))}.g3{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
-.gap{margin-top:14px}
-.kpi .v.sm{font-size:22px}
-.kpi .s{font-size:12.5px;color:var(--muted);margin-top:8px}
-.dl{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
-.dl.up{background:var(--ok-soft);color:var(--ok)}.dl.dn{background:var(--warn-soft);color:var(--warn)}.dl.eq,.dl.na{background:var(--info-soft);color:var(--info)}
-.card.good-b{border-left:4px solid var(--ok)}.card.bad-b{border-left:4px solid var(--warn)}.card.info-b{border-left:4px solid var(--teal)}
-.card ul{margin:8px 0 0;padding-left:18px;display:grid;gap:6px;font-size:14px;color:var(--muted)}
-.card ul b{color:var(--ink);font-weight:600}
-.card p{color:var(--muted);font-size:14px}
-.card p b{color:var(--ink)}
-.card .tw{border:0;border-radius:0;background:transparent}
-.card h3{margin-bottom:8px}
-.chartbox{position:relative;height:300px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:0 0 10px}
-.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
-.sub2{font-size:11.5px;color:var(--muted)}
+/* VOICE work: análisis de ventas trimestral de Lógica para el cliente
+   IDEA anexo del informe de cierre impreso de Lógica
+   PICTURE barras de ventas y margen por segmento, puente de ganancia
+   COLOUR blanco y gris #F2F2F2, tinta #2A2A2E, teal #0094BA, teal claro #BCDFE8, gris #C4C4C4
+   TYPE Poppins
+   LAYOUT encabezado gris, conclusiones primero, detalle después, método al final */
+:root{color-scheme:light;--bg:#FFFFFF;--g:#F2F2F2;--ink:#2A2A2E;--mu:#6B6E73;--ln:#E3E3E3;--tl:#0094BA;--tld:#00718F;--tls:#DCEEF3;--tlc:#BCDFE8;--gr:#C4C4C4}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.w{max-width:1100px;margin:0 auto;padding:0 max(4vw,16px)}
+h1{font-size:clamp(28px,4.2vw,42px);line-height:1.1;letter-spacing:-.01em;margin:0 0 12px;text-wrap:balance}
+h2{font-size:clamp(22px,2.7vw,29px);line-height:1.15;margin:0;text-wrap:balance}
+h3{font-size:17px;margin:0 0 6px}
+p{margin:0 0 12px}.mu{color:var(--mu)}.sm{font-size:14px}.n{white-space:nowrap;font-variant-numeric:tabular-nums}
+.logo{font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap;text-decoration:none}.logo .t{color:var(--tl)}
+.sh{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.num{flex:none;background:var(--tl);color:#fff;font-weight:600;font-size:13px;border-radius:99px;padding:4px 13px}
+section{padding:clamp(30px,5vw,50px) 0 6px}
+.kc{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:18px 0}
+.kc>div{background:var(--g);border-radius:12px;border-top:3px solid var(--tl);padding:14px 16px}
+.kc>div.o{border-top-color:var(--gr)}
+.kc b{display:block;font-size:clamp(24px,2.8vw,32px);line-height:1.15;color:var(--tl);white-space:nowrap}
+.kc .o b{color:var(--ink)}
+.kc span{font-size:14px}.kc small{display:block;font-size:13px;color:var(--mu);margin-top:6px}
+.blk{border-left:3px solid var(--tlc);padding:2px 0 2px 20px;margin:16px 0}
+ul.d{list-style:none;padding:0;margin:0}
+ul.d li{position:relative;padding-left:18px;margin-bottom:8px}
+ul.d li::before{content:"";position:absolute;left:0;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--tl)}
+.box{background:var(--g);border-radius:12px;padding:14px 18px;font-size:14.5px;color:#4A4D52}.box b{color:var(--ink)}
+.pill{display:inline-block;padding:2px 11px;border-radius:99px;font-size:12.5px;font-weight:600;white-space:nowrap}
+.p-t{background:var(--tl);color:#fff}.p-c{background:var(--tlc);color:var(--tld)}.p-d{background:var(--ink);color:#fff}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(max-width:820px){.g2{grid-template-columns:minmax(0,1fr)}}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th,td{padding:9px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{font-weight:600;color:var(--tld);font-size:13px;border-bottom:2px solid var(--tl)}
+td.r,th.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.hl td{background:var(--tls)}tr.tot td{font-weight:600}
+.cap{font-size:13.5px;color:var(--mu);margin-top:8px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:7px 4px}.stack thead{display:none}.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--ln)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:2px 4px;text-align:right}.stack td::before{content:attr(data-l);color:var(--mu);text-align:left}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<style>
+.ch{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:16px 18px}
+.ch h3{margin-bottom:4px}
+.leg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mu);margin:6px 0 12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.leg i.dot{border-radius:50%}
+.cap{font-size:13.5px;color:var(--mu);margin-top:8px}
+.hb{display:grid;grid-template-columns:minmax(6.5em,12em) minmax(0,1fr) max-content;gap:9px 12px;align-items:center;font-size:14px}
+.hb .tr{position:relative;height:20px}
+.hb .bar{position:absolute;left:0;top:3px;height:14px;border-radius:0 3px 3px 0;background:var(--tlc)}
+.hb .bar.a{background:var(--tl)}.hb .bar.g{background:var(--gr)}.hb .bar.k{background:var(--ink)}
+.hb .ref{position:absolute;top:-2px;bottom:-2px;border-left:2px dashed var(--ink)}
+.hb .v{font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums;font-size:13.5px}
+.hb .ln{position:absolute;top:9px;height:2px;background:var(--gr)}.hb .ln.up{background:var(--tl)}
+.hb i.d{position:absolute;top:4px;width:12px;height:12px;border-radius:50%;transform:translateX(-50%)}
+.hb i.d1{background:var(--gr)}.hb i.d2{background:var(--ink)}.hb i.d2.up{background:var(--tl)}
+.hb .sk{display:flex;height:22px;border-radius:3px;overflow:hidden}
+.c1{background:var(--tl)}.c2{background:var(--tlc)}.c3{background:#6B6E73}.c4{background:var(--gr)}
+.cl{display:flex;align-items:flex-end;gap:clamp(8px,2.5vw,22px);height:190px;border-bottom:2px solid var(--ink);padding:0 4px}
+.cl .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.cl .c .bar{width:100%;max-width:90px;background:var(--tlc);border-radius:6px 6px 0 0}
+.cl .c.a .bar{background:var(--tl)}
+.cl .c .v{font-weight:600;font-size:14px;margin-bottom:5px;white-space:nowrap}
+.cl .c.a .v{color:var(--tl);font-size:16px}
+.cx{display:flex;gap:clamp(8px,2.5vw,22px);padding:7px 4px 0}.cx span{flex:1;text-align:center;font-size:12.5px;color:var(--mu);line-height:1.35}
+.fn{display:flex;align-items:center;gap:12px;margin-bottom:7px;font-size:14px}
+.fn .fb{background:var(--tl);color:#fff;border-radius:6px;padding:8px 10px;white-space:nowrap;flex:none}
+.fn .fb.l{background:var(--tlc);color:var(--tld)}.fn .fb.g{background:var(--ink)}
+@media(max-width:600px){.hb{grid-template-columns:minmax(0,1fr) max-content}.hb>span:not(.v){grid-column:1/-1;margin-bottom:-6px}.hb .tr,.hb .sk{grid-column:1}}
 </style>
 </head>
 <body>
+
 <style>
-.jump{display:flex;gap:8px;margin-left:auto}
-.jump .back{white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;color:var(--teal-text);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--surface)}
-.jump .back:hover{border-color:var(--teal)}
-.views{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
-.views a{text-decoration:none;font-size:14px;font-weight:600;border-radius:999px;padding:11px 20px;border:1px solid var(--teal);color:var(--teal-text);background:var(--surface)}
-.views a.main{background:var(--teal);color:#fff}
-@media (max-width:1100px){.top .wrap{flex-wrap:wrap;row-gap:4px;padding-top:8px;padding-bottom:6px}.top nav{order:3;flex-basis:100%}section.s,.hero{scroll-margin-top:100px}}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:2px solid var(--tl)}
+.top .w{display:flex;align-items:center;gap:6px;padding-block:9px;overflow-x:auto;scrollbar-width:none}
+.top .logo{font-size:22px;margin-right:14px}
+.top a{flex:none;color:var(--ink);text-decoration:none;font-size:13.5px;padding:5px 11px;border-radius:99px}
+.top a:hover{background:var(--tls);color:var(--tld)}
+.top a.bk{border:1.5px solid var(--tl);color:var(--tld);font-weight:600;margin-left:auto}
+.top .w{max-width:1240px;padding-inline:16px;gap:2px}.top .logo{flex:none;margin-right:10px}.top a{padding:5px 8px;font-size:13px}.top a.bk{border:1.5px solid var(--tl);color:var(--tld);font-weight:600}
+@media(max-width:1180px){.top .logo{order:-2}.top a.bk{order:-1;margin-left:0!important}}
+.top a.bk[href="index.html"]{margin-left:auto}
+.head{background:var(--g);padding:clamp(34px,6vw,64px) 0 clamp(26px,4vw,40px);position:relative;overflow:hidden}
+.head svg{position:absolute;right:-70px;top:-60px;width:clamp(180px,26vw,320px);pointer-events:none}
+.head .w{position:relative}
+.kick{color:var(--tld);font-weight:600;font-size:14px;margin-bottom:8px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:13.5px;color:var(--mu)}
 </style>
-<header class="top"><div class="wrap"><div class="brand"><b>Lógica</b><small>Neumar · Ventas del trimestre</small></div>
-<nav id="nav" aria-label="Secciones"><a href="#resumen">Resumen</a><a href="#margen">Margen</a><a href="#segmentos">Segmentos</a><a href="#ventas">Ventas</a><a href="#mostrador">Mostrador</a><a href="#vendedores">Vendedores</a><a href="#productos">Productos</a><a href="#proyeccion">Proyección</a><a href="#clientes">Clientes</a><a href="#cierre">Cierre</a></nav>
-<div class="jump"><a class="back" href="index.html">← Noviembre</a><a class="back" href="octubre.html">Octubre</a></div></div></header><main class="wrap"><div class="hero" id="resumen"><svg class="deco" viewBox="0 0 400 400" aria-hidden="true">
-    <circle cx="250" cy="170" r="150" fill="none" stroke="#C4C4C4" stroke-width="40" opacity=".55"/>
-    <circle cx="190" cy="190" r="165" fill="none" stroke="#0094BA" stroke-width="40" opacity=".22"/>
-    <polygon points="430,20 430,70 150,350 100,350" fill="#0094BA" opacity=".18"/>
-  </svg><div style="position:relative"><div class="eyebrow">Neumar · Ventas y márgenes · Cierre del trimestre</div>
-<h1>Septiembre - Octubre - Noviembre</h1><p class="lead">Los tres meses completos: ventas por tipo de cliente y por vendedor, margen, medidas, marcas y servicios, y qué explica el resultado de noviembre.</p>
-<div class="meta"><span>Preparado por <b>Lógica</b></span><span>Datos leídos el <b>7 de diciembre de 2026</b></span><span>Importes <b>sin IVA</b></span><span>Fuente <b>pedidos confirmados en Odoo (2.105 pedidos, 3.343 líneas de producto)</b></span></div></div>
-<div class="kpis"><div class="kpi"><div class="l">Ventas del mes (M)</div><div class="v sm">423,3 → 428,0 → 344,6</div><div class="s">Nov vs Oct <span class="dl dn">▼ -19%</span> · vs Sep <span class="dl dn">▼ -19%</span></div></div><div class="kpi"><div class="l">Consumidor final (M)</div><div class="v sm">70,0 → 74,8 → 115,8</div><div class="s">Nov vs Oct <span class="dl up">▲ +55%</span> · incluye Seguros / MELI</div></div><div class="kpi"><div class="l">Empresas y reventa (M)</div><div class="v sm">353,3 → 353,2 → 228,8</div><div class="s">Nov vs Oct <span class="dl dn">▼ -35%</span></div></div><div class="kpi"><div class="l">Margen %</div><div class="v sm">33,5% → 35,2% → 39,7%</div><div class="s">En pesos: 141,6 → 150,7 → 137,0 M</div></div></div></div><section class="s" id="margen"><div class="sh"><h2>Cómo se calcula el margen</h2></div><div class="grid g2"><div class="card"><h3>Fórmula</h3><p style="margin:0 0 8px"><b>Margen = Subtotal sin IVA − (Cantidad × Costo del producto)</b></p><ul>
-<li>El costo es el cargado hoy en la ficha del producto, no el del día de la venta.</li><li>No descuenta comisiones, flete, costo financiero ni impuestos.</li>
-<li>36 de 387 productos vendidos no tienen costo (sobre todo servicios): su margen figura en 100%.</li></ul></div>
-<div class="card bad-b"><h3>Los costos cambiaron el 02/12</h3><ul><li>Al actualizar costos, Odoo recalcula el margen de las ventas pasadas. Ejemplo: 185/60 R15 Sunfull pasó de $39.016 a $42.036 y 195/75 R16 de $64.398 a $69.826.</li>
-<li>Por eso los márgenes de este informe son <b>más bajos que los del corte del 21/11</b>: el 1 al 20 de noviembre daba 43,3% y con el costo de hoy da 40,3%.</li>
-<li>Los tres meses usan el mismo costo, así que se pueden comparar entre sí. Como son costos posteriores a la venta, septiembre es el mes más castigado.</li>
-<li><b>Sigue mal cargada</b> la cámara CAM-0076 (costo $1.088.429): resta $2,1 M a noviembre. Sin esa línea el margen sería cerca de 40,4% y no 39,7%.</li></ul></div></div></section>
-<section class="s alt" id="segmentos"><div class="sh"><h2>Tipos de cliente</h2></div><h3 class="sub">Reglas</h3><ul class="plain"><li><b>Mayorista / Reventa:</b> clientes con la etiqueta «Mayorista/Reventa».</li><li><b>Mostrador:</b> consumidor final sin esa etiqueta; el canal Seguros / MELI / Otros se muestra aparte.</li><li><b>Empresas sin etiqueta de reventa:</b> clientes con CUIT, incluidas las flotas.</li><li>Son las mismas reglas del corte anterior, pero el 25/11 se re-etiquetaron clientes: parte pasó a reventa, y por eso las cifras de 1 a 20 cambian algo (reventa de noviembre: 64,7 → 69,0 M).</li></ul><h3 class="sub">Perfil de cada segmento en noviembre</h3><div class="tw"><table><thead><tr><th>Segmento</th><th class='r'>Clientes</th><th class='r'>Pedidos</th><th class='r'>Ticket prom.</th><th class='r'>Neum. por pedido</th><th class='r'>Margen</th><th class='r'>% de ventas</th></tr></thead><tbody><tr><td class="n">Mostrador (consumidor final, sucursales)</td><td class="r">226</td><td class="r">274</td><td class="r">283 mil</td><td class="r">2,2</td><td class="r">51,8%</td><td class="r">22%</td></tr><tr><td class="n">Consumidor final vía Seguros / MELI / Otros</td><td class="r">74</td><td class="r">79</td><td class="r">485 mil</td><td class="r">2,8</td><td class="r">44,3%</td><td class="r">11%</td></tr><tr><td class="n">Empresas sin etiqueta de reventa</td><td class="r">129</td><td class="r">187</td><td class="r">595 mil</td><td class="r">2,2</td><td class="r">35,7%</td><td class="r">32%</td></tr><tr><td class="n">Mayorista / Reventa</td><td class="r">60</td><td class="r">178</td><td class="r">660 mil</td><td class="r">7,3</td><td class="r">34,1%</td><td class="r">34%</td></tr></tbody></table></div><h3 class="sub">Por las etiquetas nuevas de Odoo</h3><div class="tw"><table><thead><tr><th>Etiqueta</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th><th class='r'>Margen Nov</th></tr></thead><tbody><tr><td class="n">Mayorista / Reventa</td><td class="r">208,5</td><td class="r">183,0</td><td class="r">117,5</td><td class="r"><span class="dl dn">▼ -36%</span></td><td class="r">34,1%</td></tr><tr><td class="n">Flotas</td><td class="r">16,6</td><td class="r">58,1</td><td class="r">31,0</td><td class="r"><span class="dl dn">▼ -47%</span></td><td class="r">38,7%</td></tr><tr><td class="n">Mostrador</td><td class="r">153,0</td><td class="r">136,0</td><td class="r">153,6</td><td class="r"><span class="dl up">▲ +13%</span></td><td class="r">45,1%</td></tr><tr><td class="n">Sin etiqueta</td><td class="r">45,3</td><td class="r">50,9</td><td class="r">42,5</td><td class="r"><span class="dl dn">▼ -17%</span></td><td class="r">36,7%</td></tr></tbody></table></div><p class="note">La etiqueta «Mostrador» se asignó por comportamiento de compra e incluye empresas que compran en el mostrador; no es lo mismo que «consumidor final».</p><h3 class="sub">Por tamaño de operación (neumáticos por pedido)</h3><div class="tw"><table><thead><tr><th>Neumáticos por pedido</th><th class='r'>Ventas Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Pedidos Sep / Oct / Nov</th></tr></thead><tbody><tr><td class="n">Sin neumáticos</td><td class="r">21,9</td><td class="r">15,4</td><td class="r">17,1</td><td class="r">81,0%</td><td class="r">80,2%</td><td class="r">62,9%</td><td class="r">219 / 183 / 180</td></tr><tr><td class="n">1 a 3</td><td class="r">76,1</td><td class="r">80,8</td><td class="r">62,9</td><td class="r">37,2%</td><td class="r">41,3%</td><td class="r">41,2%</td><td class="r">220 / 243 / 201</td></tr><tr><td class="n">4 a 7</td><td class="r">118,7</td><td class="r">130,6</td><td class="r">167,3</td><td class="r">39,2%</td><td class="r">38,8%</td><td class="r">41,0%</td><td class="r">178 / 195 / 288</td></tr><tr><td class="n">8 o más</td><td class="r">206,6</td><td class="r">201,2</td><td class="r">97,4</td><td class="r">23,7%</td><td class="r">27,0%</td><td class="r">32,5%</td><td class="r">77 / 72 / 49</td></tr></tbody></table></div></section>
-<section class="s" id="ventas"><div class="sh"><h2>Ventas y margen por segmento</h2><p>Meses completos, millones de pesos sin IVA.</p></div><div class="grid g2"><div class="card"><h3>Ventas por mes (M)</h3><div class="chartbox"><canvas id="c1" role="img" aria-label="Ventas por segmento"></canvas></div></div><div class="card"><h3>Margen %</h3><div class="chartbox"><canvas id="c2" role="img" aria-label="Margen por segmento"></canvas></div></div></div><div style="margin-top:14px"><div class="tw"><table><thead><tr><th>Segmento</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th><th class='r'>Nov vs Sep</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th></tr></thead><tbody><tr><td class="n">Mostrador (consumidor final, sucursales)</td><td class="r">60,8</td><td class="r">62,3</td><td class="r">77,5</td><td class="r"><span class="dl up">▲ +24%</span></td><td class="r"><span class="dl up">▲ +27%</span></td><td class="r">52,9%</td><td class="r">52,3%</td><td class="r">51,8%</td><td class="r">-0,5 pp</td></tr><tr><td class="n">Consumidor final vía Seguros / MELI / Otros</td><td class="r">9,2</td><td class="r">12,5</td><td class="r">38,3</td><td class="r"><span class="dl up">▲ +206%</span></td><td class="r"><span class="dl up">▲ +316%</span></td><td class="r">47,7%</td><td class="r">45,5%</td><td class="r">44,3%</td><td class="r">-1,2 pp</td></tr><tr><td class="n">Empresas sin etiqueta de reventa</td><td class="r">144,8</td><td class="r">170,2</td><td class="r">111,3</td><td class="r"><span class="dl dn">▼ -35%</span></td><td class="r"><span class="dl dn">▼ -23%</span></td><td class="r">35,9%</td><td class="r">32,1%</td><td class="r">35,7%</td><td class="r">+3,6 pp</td></tr><tr><td class="n">Mayorista / Reventa</td><td class="r">208,5</td><td class="r">183,0</td><td class="r">117,5</td><td class="r"><span class="dl dn">▼ -36%</span></td><td class="r"><span class="dl dn">▼ -44%</span></td><td class="r">25,5%</td><td class="r">31,6%</td><td class="r">34,1%</td><td class="r">+2,5 pp</td></tr><tr class="tot"><td class="n">TOTAL</td><td class="r">423,3</td><td class="r">428,0</td><td class="r">344,6</td><td class="r"><span class="dl dn">▼ -19%</span></td><td class="r"><span class="dl dn">▼ -19%</span></td><td class="r">33,5%</td><td class="r">35,2%</td><td class="r">39,7%</td><td class="r">+4,5 pp</td></tr></tbody></table></div></div><h3 class="sub">Primeros 20 días contra resto del mes</h3><div class="tw"><table><thead><tr><th>Tramo (M)</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th></tr></thead><tbody><tr><td class="n">1 al 20</td><td class="r">267,4</td><td class="r">221,5</td><td class="r">219,9</td></tr><tr><td class="n">21 a fin de mes</td><td class="r">155,9</td><td class="r">206,5</td><td class="r">124,7</td></tr><tr class="tot"><td class="n">Total</td><td class="r">423,3</td><td class="r">428,0</td><td class="r">344,6</td></tr></tbody></table></div></section>
-<section class="s alt" id="mostrador"><div class="sh"><h2>Mostrador antes y después del ChatRoom</h2></div><div class="card" style="margin-bottom:14px"><h3>Pedidos por día en Mostrador</h3><div class="chartbox"><canvas id="c3" role="img" aria-label="Pedidos por día"></canvas></div></div><div class="tw"><table><thead><tr><th>Período</th><th class='r'>Ventas M</th><th class='r'>Pedidos</th><th class='r'>Clientes</th><th class='r'>Días con venta</th><th class='r'>Pedidos / día</th><th class='r'>Ticket</th></tr></thead><tbody><tr><td class="n">Septiembre</td><td class="r">60,8</td><td class="r">214</td><td class="r">169</td><td class="r">26</td><td class="r">8,2</td><td class="r">284 mil</td></tr><tr><td class="n">1 al 15 de octubre (previo)</td><td class="r">29,0</td><td class="r">87</td><td class="r">74</td><td class="r">12</td><td class="r">7,3</td><td class="r">333 mil</td></tr><tr><td class="n">16 al 31 de octubre (implementación)</td><td class="r">33,4</td><td class="r">119</td><td class="r">95</td><td class="r">14</td><td class="r">8,5</td><td class="r">280 mil</td></tr><tr><td class="n">Noviembre (ChatRoom activo)</td><td class="r">77,5</td><td class="r">274</td><td class="r">226</td><td class="r">24</td><td class="r">11,4</td><td class="r">283 mil</td></tr></tbody></table></div><p class="note">Solo consumidor final de sucursales. Pedidos por día: +56% frente al período previo al ChatRoom, con el mismo ticket. En noviembre coinciden ChatRoom, pauta y la promo 4x3, así que la mejora no se puede atribuir a una sola cosa.</p></section>
-<section class="s" id="vendedores"><div class="sh"><h2>Desarrollo por vendedor</h2></div><div class="tw"><table><thead><tr><th>Vendedor</th><th class='r'>Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Nov vs Oct</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Margen Nov M</th><th class='r'>Nov CF</th><th class='r'>Nov EMP</th><th class='r'>Nov MAY</th></tr></thead><tbody><tr><td class="n">Mariano Fernández</td><td class="r">153,4</td><td class="r">141,7</td><td class="r">60,8</td><td class="r"><span class="dl dn">▼ -57%</span></td><td class="r">21,9%</td><td class="r">25,9%</td><td class="r">32,5%</td><td class="r">19,8</td><td class="r">1,0</td><td class="r">13,4</td><td class="r">46,3</td></tr><tr><td class="n">Jorge Orozco</td><td class="r">70,8</td><td class="r">64,5</td><td class="r">49,2</td><td class="r"><span class="dl dn">▼ -24%</span></td><td class="r">27,8%</td><td class="r">30,3%</td><td class="r">28,2%</td><td class="r">13,9</td><td class="r">0,9</td><td class="r">25,7</td><td class="r">22,6</td></tr><tr><td class="n">Lautaro Cadelago</td><td class="r">14,2</td><td class="r">21,4</td><td class="r">47,8</td><td class="r"><span class="dl up">▲ +123%</span></td><td class="r">43,8%</td><td class="r">42,3%</td><td class="r">44,1%</td><td class="r">21,1</td><td class="r">38,3</td><td class="r">8,2</td><td class="r">1,2</td></tr><tr><td class="n">Luciano Spagnuolo</td><td class="r">51,7</td><td class="r">49,7</td><td class="r">44,7</td><td class="r"><span class="dl dn">▼ -10%</span></td><td class="r">47,1%</td><td class="r">40,5%</td><td class="r">41,3%</td><td class="r">18,4</td><td class="r">18,3</td><td class="r">25,7</td><td class="r">0,6</td></tr><tr><td class="n">Vendedor de Sucursal 1</td><td class="r">32,6</td><td class="r">43,2</td><td class="r">39,0</td><td class="r"><span class="dl dn">▼ -10%</span></td><td class="r">45,6%</td><td class="r">41,1%</td><td class="r">48,2%</td><td class="r">18,8</td><td class="r">10,1</td><td class="r">26,7</td><td class="r">2,1</td></tr><tr><td class="n">Tomás Palomino</td><td class="r">40,2</td><td class="r">52,2</td><td class="r">35,7</td><td class="r"><span class="dl dn">▼ -32%</span></td><td class="r">40,6%</td><td class="r">40,0%</td><td class="r">39,4%</td><td class="r">14,1</td><td class="r">8,3</td><td class="r">2,9</td><td class="r">24,5</td></tr><tr><td class="n">Gonzalo Gatica</td><td class="r">38,3</td><td class="r">26,5</td><td class="r">25,6</td><td class="r"><span class="dl dn">▼ -3%</span></td><td class="r">42,9%</td><td class="r">50,6%</td><td class="r">52,4%</td><td class="r">13,4</td><td class="r">20,5</td><td class="r">2,2</td><td class="r">2,8</td></tr><tr><td class="n">Rodrigo Aime</td><td class="r">8,5</td><td class="r">12,2</td><td class="r">18,5</td><td class="r"><span class="dl up">▲ +52%</span></td><td class="r">35,2%</td><td class="r">36,5%</td><td class="r">37,5%</td><td class="r">6,9</td><td class="r">1,8</td><td class="r">4,2</td><td class="r">12,5</td></tr><tr><td class="n">Rodrigo Cozzolino</td><td class="r">0,0</td><td class="r">3,1</td><td class="r">12,0</td><td class="r"><span class="dl up">▲ +287%</span></td><td class="r">n/d</td><td class="r">52,5%</td><td class="r">42,9%</td><td class="r">5,1</td><td class="r">6,1</td><td class="r">0,9</td><td class="r">5,0</td></tr><tr><td class="n">Vendedor Sucursal 2</td><td class="r">13,6</td><td class="r">13,4</td><td class="r">11,6</td><td class="r"><span class="dl dn">▼ -13%</span></td><td class="r">52,4%</td><td class="r">53,1%</td><td class="r">47,6%</td><td class="r">5,5</td><td class="r">10,4</td><td class="r">1,2</td><td class="r">0,0</td></tr></tbody></table></div><p class="note">CF = consumidor final, EMP = empresas sin etiqueta, MAY = reventa. «Vendedor de Sucursal 1» y «Vendedor Sucursal 2» son usuarios compartidos. La baja de Mariano (−80,9 M frente a octubre) es casi igual a la caída total del mes (−83,4 M); Lautaro más que duplica, apoyado en consumidor final.</p></section>
-<section class="s alt" id="productos"><div class="sh"><h2>Medidas, servicios y marcas</h2></div><h3 class="sub">Por tipo de producto</h3><div class="tw"><table><thead><tr><th>Tipo</th><th class='r'>Ventas Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Margen Sep</th><th class='r'>Oct</th><th class='r'>Nov</th><th class='r'>Unidades Sep / Oct / Nov</th></tr></thead><tbody><tr><td class="n">Neumáticos</td><td class="r">395,5</td><td class="r">406,2</td><td class="r">320,5</td><td class="r">30,0%</td><td class="r">32,7%</td><td class="r">37,3%</td><td class="r">3.325 / 2.940 / 2.546</td></tr><tr><td class="n">Servicios</td><td class="r">17,2</td><td class="r">15,0</td><td class="r">15,8</td><td class="r">99,9%</td><td class="r">99,8%</td><td class="r">99,8%</td><td class="r">438 / 429 / 379</td></tr><tr><td class="n">Repuestos y accesorios</td><td class="r">5,7</td><td class="r">4,8</td><td class="r">6,1</td><td class="r">47,2%</td><td class="r">39,1%</td><td class="r">5,0%</td><td class="r">103 / 89 / 97</td></tr><tr><td class="n">Otros (precurados y varios)</td><td class="r">4,9</td><td class="r">2,0</td><td class="r">2,2</td><td class="r">62,0%</td><td class="r">51,7%</td><td class="r">61,5%</td><td class="r">29 / 10 / 18</td></tr></tbody></table></div><h3 class="sub">Marcas (neumáticos)</h3><div class="tw"><table><thead><tr><th>Marca</th><th class='r'>Ventas M Sep / Oct / Nov</th><th class='r'>Unidades</th><th class='r'>Margen %</th></tr></thead><tbody><tr><td class="n">Sunfull</td><td class="r">313,8 / 290,4 / 245,4</td><td class="r">2.866 / 2.467 / 2.157</td><td class="r">31 / 34 / 39</td></tr><tr><td class="n">Triangle</td><td class="r">8,0 / 28,8 / 18,5</td><td class="r">24 / 77 / 44</td><td class="r">27 / 20 / 22</td></tr><tr><td class="n">Bridgestone</td><td class="r">16,3 / 25,7 / 7,4</td><td class="r">52 / 64 / 33</td><td class="r">31 / 32 / 37</td></tr><tr><td class="n">Atrezzo</td><td class="r">1,1 / 0,8 / 6,5</td><td class="r">14 / 10 / 89</td><td class="r">35 / 38 / 29</td></tr><tr><td class="n">Sailun</td><td class="r">9,5 / 12,9 / 5,5</td><td class="r">108 / 107 / 45</td><td class="r">29 / 30 / 23</td></tr><tr><td class="n">Mirage</td><td class="r">0,7 / 3,9 / 4,7</td><td class="r">4 / 22 / 32</td><td class="r">33 / 42 / 41</td></tr><tr><td class="n">Firestone</td><td class="r">5,1 / 8,3 / 4,6</td><td class="r">34 / 28 / 20</td><td class="r">25 / 36 / 47</td></tr><tr><td class="n">Zetum</td><td class="r">9,6 / 7,2 / 2,4</td><td class="r">24 / 18 / 6</td><td class="r">22 / 21 / 19</td></tr><tr><td class="n">Firemax</td><td class="r">9,8 / 2,4 / 1,1</td><td class="r">114 / 28 / 12</td><td class="r">32 / 36 / 35</td></tr><tr><td class="n">Otras / sin marca en el nombre</td><td class="r">21,7 / 25,8 / 24,4</td><td class="r">85 / 119 / 108</td><td class="r">27 / 32 / 34</td></tr></tbody></table></div><h3 class="sub">Marca por tipo de cliente (noviembre)</h3><div class="tw"><table><thead><tr><th>Marca</th><th class='r'>Consumidor final</th><th class='r'>Empresas</th><th class='r'>Reventa</th></tr></thead><tbody><tr><td class="n">Sunfull</td><td class="r">83,8 M · 45%</td><td class="r">62,5 M · 37%</td><td class="r">99,1 M · 35%</td></tr><tr><td class="n">Triangle</td><td class="r">1,0 M · 32%</td><td class="r">14,1 M · 22%</td><td class="r">3,4 M · 20%</td></tr><tr><td class="n">Bridgestone</td><td class="r">5,2 M · 41%</td><td class="r">2,2 M · 26%</td><td class="r">—</td></tr><tr><td class="n">Atrezzo</td><td class="r">2,8 M · 33%</td><td class="r">0,2 M · 14%</td><td class="r">3,5 M · 27%</td></tr><tr><td class="n">Sailun</td><td class="r">0,3 M · 50%</td><td class="r">2,9 M · 28%</td><td class="r">2,3 M · 14%</td></tr></tbody></table></div><h3 class="sub">Medidas más vendidas</h3><div class="tw"><table><thead><tr><th>Medida</th><th class='r'>Unidades Sep / Oct / Nov</th><th class='r'>Ventas M</th><th class='r'>Margen %</th></tr></thead><tbody><tr><td class="n">175/65 R14</td><td class="r">387 / 301 / 331</td><td class="r">21,4 / 19,1 / 21,0</td><td class="r">25 / 38 / 38</td></tr><tr><td class="n">255/70 R16</td><td class="r">83 / 67 / 226</td><td class="r">11,6 / 11,9 / 39,0</td><td class="r">30 / 44 / 43</td></tr><tr><td class="n">185/65 R14</td><td class="r">103 / 89 / 186</td><td class="r">7,1 / 6,6 / 12,7</td><td class="r">34 / 38 / 39</td></tr><tr><td class="n">165/70 R13</td><td class="r">47 / 131 / 137</td><td class="r">2,6 / 7,4 / 7,9</td><td class="r">31 / 38 / 41</td></tr><tr><td class="n">185/60 R15</td><td class="r">186 / 158 / 135</td><td class="r">11,5 / 11,6 / 10,2</td><td class="r">27 / 38 / 41</td></tr><tr><td class="n">295/80 R22,5 (camión)</td><td class="r">192 / 253 / 130</td><td class="r">78,7 / 101,5 / 53,7</td><td class="r">28 / 24 / 26</td></tr><tr><td class="n">175/70 R14</td><td class="r">157 / 220 / 123</td><td class="r">9,2 / 14,2 / 8,6</td><td class="r">29 / 37 / 31</td></tr><tr><td class="n">185/65 R15</td><td class="r">147 / 116 / 120</td><td class="r">9,6 / 8,8 / 9,9</td><td class="r">31 / 41 / 45</td></tr><tr><td class="n">185/70 R14</td><td class="r">80 / 99 / 96</td><td class="r">5,7 / 7,1 / 6,7</td><td class="r">36 / 35 / 37</td></tr><tr><td class="n">265/70 R16</td><td class="r">111 / 78 / 82</td><td class="r">16,7 / 14,1 / 15,2</td><td class="r">30 / 40 / 44</td></tr><tr><td class="n">195/65 R15</td><td class="r">43 / 39 / 75</td><td class="r">4,3 / 3,5 / 6,7</td><td class="r">37 / 43 / 45</td></tr><tr><td class="n">205/55 R16</td><td class="r">134 / 151 / 63</td><td class="r">13,2 / 14,7 / 7,1</td><td class="r">36 / 35 / 44</td></tr><tr><td class="n">175/70 R13</td><td class="r">337 / 295 / 42</td><td class="r">18,5 / 16,5 / 2,8</td><td class="r">34 / 35 / 38</td></tr></tbody></table></div><h3 class="sub">Por rodado (aro)</h3><div class="tw"><table><thead><tr><th>Aro</th><th class='r'>Unidades Sep / Oct / Nov</th><th class='r'>Ventas M</th><th class='r'>Margen %</th></tr></thead><tbody><tr><td class="n">R16</td><td class="r">665 / 563 / 627</td><td class="r">76,6 / 71,9 / 93,3</td><td class="r">30 / 38 / 42</td></tr><tr><td class="n">R22,5</td><td class="r">257 / 365 / 158</td><td class="r">104,7 / 150,3 / 64,5</td><td class="r">28 / 25 / 26</td></tr><tr><td class="n">R15</td><td class="r">796 / 541 / 590</td><td class="r">68,2 / 46,9 / 54,2</td><td class="r">31 / 39 / 41</td></tr><tr><td class="n">R14</td><td class="r">805 / 737 / 756</td><td class="r">48,6 / 49,0 / 50,7</td><td class="r">30 / 37 / 37</td></tr><tr><td class="n">R17</td><td class="r">259 / 200 / 166</td><td class="r">37,7 / 34,2 / 27,3</td><td class="r">31 / 38 / 38</td></tr><tr><td class="n">R13</td><td class="r">384 / 426 / 179</td><td class="r">21,1 / 23,9 / 10,8</td><td class="r">34 / 36 / 40</td></tr><tr><td class="n">R18</td><td class="r">34 / 49 / 29</td><td class="r">7,7 / 11,3 / 8,8</td><td class="r">38 / 37 / 32</td></tr><tr><td class="n">R17,5</td><td class="r">31 / 25 / 18</td><td class="r">8,5 / 5,6 / 4,7</td><td class="r">36 / 25 / 47</td></tr></tbody></table></div><h3 class="sub">Servicios</h3><div class="tw"><table><thead><tr><th>Servicio</th><th class='r'>Unidades Sep / Oct / Nov</th><th class='r'>Ventas M</th></tr></thead><tbody><tr><td class="n">Servicio completo PCR</td><td class="r">128 / 110 / 130</td><td class="r">5,18 / 4,15 / 6,02</td></tr><tr><td class="n">Servicio completo LTR</td><td class="r">75 / 62 / 53</td><td class="r">3,60 / 3,21 / 2,89</td></tr><tr><td class="n">Tren delantero</td><td class="r">37 / 29 / 30</td><td class="r">3,54 / 2,86 / 2,69</td></tr><tr><td class="n">Servicio completo TBR</td><td class="r">17 / 19 / 15</td><td class="r">1,76 / 1,85 / 1,32</td></tr><tr><td class="n">Balanceo PCR</td><td class="r">63 / 65 / 38</td><td class="r">0,64 / 0,66 / 0,62</td></tr><tr><td class="n">Balanceo LTR + TBR</td><td class="r">16 / 24 / 24</td><td class="r">0,62 / 0,65 / 0,62</td></tr><tr><td class="n">Alineación (PCR, LTR y TBR)</td><td class="r">20 / 17 / 18</td><td class="r">0,62 / 0,58 / 0,75</td></tr></tbody></table></div><div class="grid g2" style="margin-top:14px"><div class="card"><h3>Qué se ve</h3><ul><li><b>255/70 R16</b> pasó de 67 a 226 unidades y es la segunda medida del mes, con 43% de margen.</li><li><b>R16</b> es el aro que más factura en noviembre (93,3 M).</li><li><b>Sunfull</b> es el 77% de las ventas de neumáticos y su margen sube de 31% a 39%.</li></ul></div><div class="card bad-b"><h3>Qué mirar</h3><ul><li><b>Camión R22,5:</b> de 150,3 a 64,5 M. Es la mayor parte de la caída del mes.</li><li><b>175/70 R13:</b> de 295 a 42 unidades; revisar si es falta de stock o de demanda.</li><li><b>Triangle:</b> margen de 22%, vendido sobre todo a empresas.</li></ul></div></div></section>
-<section class="s" id="proyeccion"><div class="sh"><h2>Noviembre contra la proyección</h2></div><div class="card" style="margin-bottom:14px"><h3>Ventas por mes (M)</h3><div class="chartbox"><canvas id="c4" role="img" aria-label="Ventas por mes contra proyección"></canvas></div></div><div class="tw"><table><thead><tr><th>Escenario proyectado el 21/11</th><th class='r'>Ventas</th><th class='r'>Real</th><th class='r'>Diferencia</th></tr></thead><tbody><tr><td class="n">Conservador</td><td class="r">290 M</td><td class="r">344,6 M</td><td class="r">+54,6 M</td></tr><tr><td class="n">Base</td><td class="r">298 M</td><td class="r">344,6 M</td><td class="r">+46,6 M</td></tr><tr><td class="n">Optimista</td><td class="r">309 M</td><td class="r">344,6 M</td><td class="r">+35,6 M</td></tr></tbody></table></div><p class="note">Noviembre cerró por encima del escenario optimista: del 24 al 30 se vendieron unos 121 M. No alcanzó el patrón de octubre (unos 420 M). La estimación para consumidor final («sobre 100 M») se cumplió: 115,8 M.</p></section>
-<section class="s alt" id="clientes"><div class="sh"><h2>Clientes</h2></div><h3 class="sub">Dónde cayeron las ventas</h3><div class="tw"><table><thead><tr><th>Cliente</th><th class='r'>Sep M</th><th class='r'>Oct M</th><th class='r'>Nov M</th></tr></thead><tbody><tr><td class="n">Jorma S.A.</td><td class="r">0,3</td><td class="r">40,6</td><td class="r">0,0</td></tr><tr><td class="n">Franco Cantero</td><td class="r">33,9</td><td class="r">34,6</td><td class="r">14,5</td></tr><tr><td class="n">Serving S.R.L.</td><td class="r">0,0</td><td class="r">13,3</td><td class="r">0,0</td></tr><tr><td class="n">Estado Provincia de San Luis</td><td class="r">0,0</td><td class="r">8,5</td><td class="r">0,0</td></tr><tr><td class="n">Transporte Arce Hnos S.A.</td><td class="r">0,0</td><td class="r">5,9</td><td class="r">0,0</td></tr><tr><td class="n">Gustavo Eloy Arco</td><td class="r">0,0</td><td class="r">5,7</td><td class="r">0,0</td></tr></tbody></table></div><p class="note">Solo Jorma y Franco Cantero explican unos 60,7 M de los 83,4 M de diferencia contra octubre.</p><h3 class="sub">Clientes sin etiqueta con mayor facturación (Sep a Nov)</h3><div class="tw"><table><thead><tr><th>Cliente</th><th class='r'>Ventas M</th><th class='r'>Pedidos</th><th class='r'>Neumáticos</th></tr></thead><tbody><tr><td class="n">Serving S.R.L.</td><td class="r">13,3</td><td class="r">1</td><td class="r">32</td></tr><tr><td class="n">Miguel Ángel Ojeda</td><td class="r">10,6</td><td class="r">72</td><td class="r">55</td></tr><tr><td class="n">Transporte Micaela S.A.</td><td class="r">10,3</td><td class="r">2</td><td class="r">26</td></tr><tr><td class="n">Gonzalo Tobías Martínez</td><td class="r">10,0</td><td class="r">3</td><td class="r">24</td></tr><tr><td class="n">Estado Provincia de San Luis</td><td class="r">8,5</td><td class="r">1</td><td class="r">12</td></tr><tr><td class="n">Vialmaq SAS</td><td class="r">8,2</td><td class="r">2</td><td class="r">21</td></tr></tbody></table></div><p class="note">Lista para revisar con el equipo comercial y etiquetar. No se modificó nada en Odoo.</p></section>
-<section class="s" id="cierre"><div class="sh"><h2>Cierre del trimestre</h2></div><div class="grid g2">
-<div class="card info-b"><h3>1. Noviembre cerró 19% abajo</h3><ul><li>344,6 M contra 428,0 M en octubre y 423,3 M en septiembre.</li><li>En los primeros 20 días iba igual que octubre; la diferencia se abrió al final: 124,7 M contra 206,5 M.</li><li>Tuvo 2 feriados (9 y 23). Los pedidos fueron 718, contra 693 en octubre.</li></ul></div>
-<div class="card info-b"><h3>2. El mostrador creció</h3><ul><li>Consumidor final: 115,8 M, 34% de las ventas (octubre: 17%).</li><li>Mostrador de sucursales: 274 pedidos y 226 clientes, los más altos del trimestre.</li><li>Margen total de 39,7%, el mejor de los tres meses.</li></ul></div>
-<div class="card bad-b"><h3>3. Empresas y reventa no acompañaron</h3><ul><li>De 353,2 a 228,8 M (−35%). Por día hábil con ventas: 16,1 → 16,8 → 11,4 M.</li><li>Pedidos de 5 M o más: 8 → 8 → 4, y pasan de 25% a 9% de las ventas.</li><li>Los 10 mayores clientes: 39% → 37% → 26%.</li></ul></div>
-<div class="card info-b"><h3>4. El mix mejora el margen, no los pesos</h3><ul><li>Se vende menos al segmento de menor margen, y el porcentaje sube.</li><li>En pesos el margen baja de 150,7 a 137,0 M.</li><li>No se puede afirmar si cayó la demanda de empresas o si cambió el momento de compra.</li></ul></div>
-<div class="card info-b"><h3>Qué hacer en diciembre</h3><ul><li><b>Presupuestos abiertos:</b> 312 creados en noviembre siguen sin confirmar, por 215,7 M.</li><li><b>Cuentas grandes:</b> visitar las que no repitieron compra.</li><li><b>Costos:</b> corregir CAM-0076 y completar los productos sin costo.</li></ul></div></div></section>
-<footer><div><b>Lógica</b> · Optimización de procesos comerciales y operativos</div><div><a href="https://somoslogica.com.ar">somoslogica.com.ar</a> · San Luis, Argentina</div></footer></main><button class="totop" id="totop" aria-label="Volver arriba">↑</button>
+<nav class="top"><div class="w"><a class="logo" href="index.html">Løg<span class="t">i</span>ca<span class="t">.</span></a><a href="#cierre">Cierre</a><a href="#segmentos">Segmentos</a><a href="#perfil">Perfil</a><a href="#mostrador">Mostrador</a><a href="#vendedores">Vendedores</a><a href="#productos">Productos</a><a href="#clientes">Clientes</a><a href="#metodo">Método</a><a class="bk" href="index.html">← Informe de noviembre</a><a class="bk" href="octubre.html" style="margin-left:4px">Octubre</a></div></nav>
+
+<header class="head">
+  <svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="190" cy="110" r="110" fill="none" stroke="#C4C4C4" stroke-width="26"/><circle cx="150" cy="130" r="110" fill="none" stroke="#BCDFE8" stroke-width="26"/><path d="M320 -20 L60 300" stroke="#BCDFE8" stroke-width="24"/></svg>
+  <div class="w">
+    <div class="kick">Neumar · Ventas y márgenes · Septiembre, octubre y noviembre 2026</div>
+    <h1>Noviembre: se vendió 19% menos, con el mejor margen del trimestre</h1>
+    <p style="max-width:66ch">Creció el consumidor final y cayeron empresas y reventa, en línea con la estrategia acordada para el minorista. La ganancia bruta bajó 9%, menos de la mitad que las ventas.</p>
+    <div class="meta"><span>Preparado por <b>Lógica</b></span><span>Datos leídos el <b>7/12/2026</b></span><span>Pedidos confirmados en Odoo: <b>2.105</b> (3.343 líneas)</span><span>Importes en pesos sin IVA</span></div>
+  </div>
+</header>
+
+<main class="w">
+
+<section id="cierre">
+  <div class="sh"><span class="num">01</span><h2>Cierre del trimestre</h2></div>
+  <div class="kc">
+    <div><b>39,7%</b><span>margen de noviembre</span><small>33,5% → 35,2% → 39,7%. El mejor de los tres meses</small></div>
+    <div><b>$115,8 M</b><span>consumidor final</span><small>70,0 → 74,8 → 115,8. +55% contra octubre</small></div>
+    <div class="o"><b>$137,0 M</b><span>ganancia bruta</span><small>141,6 → 150,7 → 137,0. −9% contra octubre</small></div>
+    <div class="o"><b>$344,6 M</b><span>ventas del mes</span><small>423,3 → 428,0 → 344,6. −19% contra octubre</small></div>
+  </div>
+  <div class="g2" style="margin-bottom:22px">
+    <div class="ch"><h3>Ventas por mes</h3><p class="sm mu" style="margin:0">Millones de pesos sin IVA; debajo, el margen.</p><div id="c-vm" style="margin-top:14px"></div></div>
+    <div class="ch"><h3>Consumidor final contra empresas y reventa</h3><div class="leg"><span><i class="c1"></i>Consumidor final</span><span><i class="c4"></i>Empresas y reventa</span></div><div class="hb" id="c-cfb"></div><p class="cap">El consumidor final creció $41,0 M y empresas y reventa bajaron $124,4 M contra octubre.</p></div>
+  </div>
+  <div class="g2">
+    <div class="blk" style="margin:0">
+      <h3>Lo que salió bien</h3>
+      <ul class="d">
+        <li><b>El mostrador creció.</b> El consumidor final llegó a $115,8 M, el 34% de las ventas (octubre: 17%). El mostrador de sucursales tuvo 274 pedidos y 226 clientes, los más altos del trimestre.</li>
+        <li><b>Mejor margen.</b> 39,7%, el mejor de los tres meses: se vende menos al segmento de menor margen.</li>
+        <li><b>Más pedidos.</b> 718 contra 693 en octubre, con dos feriados (9 y 23).</li>
+        <li><b>Por encima de lo proyectado.</b> Se superó el escenario optimista del 21/11 por $35,6 M, y se cumplió la estimación de más de $100 M para consumidor final.</li>
+      </ul>
+    </div>
+    <div class="blk" style="margin:0">
+      <h3>Lo que hay que mirar</h3>
+      <ul class="d">
+        <li><b>Empresas y reventa no acompañaron:</b> de $353,2 M a $228,8 M (−35%). Por día hábil con ventas: $16,1 M → $16,8 M → $11,4 M.</li>
+        <li><b>La caída se concentra:</b> Jorma S.A. y Franco Cantero explican $60,7 M de los $83,4 M. Del 1 al 20 se vendió lo mismo que en octubre ($219,9 M contra $221,5 M); la diferencia se abrió al final ($124,7 M contra $206,5 M).</li>
+        <li><b>Menos operaciones grandes:</b> los pedidos de $5 M o más fueron 8, 8 y 4, y pasaron del 25% al 9% de las ventas. A la vez, bajó la dependencia: los 10 mayores clientes pasaron del 39% al 26% de las ventas.</li>
+        <li>No se puede afirmar todavía si cayó la demanda de empresas o si cambió el momento de compra.</li>
+      </ul>
+    </div>
+  </div>
+  <h3 style="margin-top:24px">Noviembre contra la proyección del 21/11</h3>
+  <div class="scroll"><table class="stack" id="proy"></table></div>
+  <p class="cap">Del 24 al 30 se vendieron unos $121 M. No se alcanzó el ritmo de octubre (unos $420 M).</p>
+</section>
+
+<style>
+.gb{display:grid;grid-template-columns:minmax(8em,12em) minmax(0,1fr);gap:6px 14px;align-items:center;font-size:14px}
+.gb .bars{display:grid;gap:3px}
+.gb .bar{height:15px;border-radius:0 3px 3px 0;display:flex;align-items:center;justify-content:flex-end}
+.gb .bar span{font-size:12.5px;font-weight:600;padding-left:6px;white-space:nowrap;transform:translateX(100%)}
+.gb .s{background:var(--gr)}.gb .o{background:var(--tlc)}.gb .nv{background:var(--tl)}
+.leg{display:flex;gap:16px;font-size:13px;color:var(--mu);margin:6px 0 12px}
+.leg i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.br{display:grid;grid-template-columns:minmax(7em,10.5em) minmax(0,1fr) 4.6em;gap:8px 12px;align-items:center;font-size:14px}
+.br .t{position:relative;height:24px;background:linear-gradient(90deg,transparent calc(50% - 1px),var(--ink) calc(50% - 1px),var(--ink) calc(50% + 1px),transparent calc(50% + 1px))}
+.br .b{position:absolute;top:3px;height:18px;border-radius:3px}
+.br .pos{left:50%;background:var(--tl)}.br .neg{right:50%;background:var(--gr)}
+.br .v{text-align:right;font-weight:600;white-space:nowrap}
+</style>
+<section id="segmentos">
+  <div class="sh"><span class="num">02</span><h2>Ventas, margen y ganancia por segmento</h2></div>
+  <p class="mu">Meses completos, millones de pesos sin IVA.</p>
+  <div class="g2">
+    <div class="box" style="background:#fff;border:1px solid var(--ln)">
+      <h3>Ventas por mes</h3>
+      <div class="leg"><span><i style="background:var(--gr)"></i>Sep</span><span><i style="background:var(--tlc)"></i>Oct</span><span><i style="background:var(--tl)"></i>Nov</span></div>
+      <div class="gb" id="gv"></div>
+    </div>
+    <div class="box" style="background:#fff;border:1px solid var(--ln)">
+      <h3>Margen %</h3>
+      <div class="leg"><span><i style="background:var(--gr)"></i>Sep</span><span><i style="background:var(--tlc)"></i>Oct</span><span><i style="background:var(--tl)"></i>Nov</span></div>
+      <div class="gb" id="gm"></div>
+      <p class="cap">Escala de 0 a 60%.</p>
+    </div>
+  </div>
+  <div class="scroll" style="margin-top:20px"><table class="stack" id="seg"></table></div>
+  <p class="cap">*El margen de Seguros / MELI / Otros no descuenta comisiones, así que el real es menor.</p>
+
+  <div class="g2" style="margin-top:24px">
+    <div>
+      <h3>Ganancia bruta por segmento</h3>
+      <div class="scroll"><table class="stack" id="gan"></table></div>
+      <p class="cap">Calculada como ventas × margen de cada segmento. El total de septiembre difiere en $0,1 M por redondeo.</p>
+    </div>
+    <div class="box" style="background:#fff;border:1px solid var(--ln)">
+      <h3>Variación de ganancia, noviembre contra octubre</h3>
+      <div class="br" id="bridge" style="margin-top:10px"></div>
+      <p class="sm" style="margin-top:14px">El consumidor final sumó <b class="n">+$18,8 M</b> de ganancia y compensó el <b>58%</b> de lo que dejaron de aportar empresas y reventa (<span class="n">−$32,6 M</span>). Las ventas bajaron 19%; la ganancia, 9%.</p>
+    </div>
+  </div>
+  <div class="ch" style="margin-top:24px"><h3>Primeros 20 días contra el resto del mes</h3><div class="leg"><span><i class="c1"></i>Del 1 al 20</span><span><i class="c2"></i>Del 21 a fin de mes</span></div><div class="hb" id="c-tr"></div><p class="cap">Noviembre iba igual que octubre hasta el 20; la diferencia se abrió en el cierre del mes.</p></div>
+  <h3 style="margin-top:18px" class="sm mu">Detalle en millones</h3>
+  <div class="scroll"><table class="stack" id="tramo"></table></div>
+</section>
+
+<section id="perfil">
+  <div class="sh"><span class="num">03</span><h2>Perfil de los clientes y tamaño de las operaciones</h2></div>
+  <h3>Perfil de cada segmento en noviembre</h3>
+  <div class="scroll"><table class="stack" id="perf"></table></div>
+  <div class="g2" style="margin-top:24px">
+    <div>
+      <h3>Por tamaño de operación</h3>
+      <div class="ch" style="margin-bottom:14px"><div class="leg"><span><i class="dot" style="background:var(--gr)"></i>Octubre</span><span><i class="dot" style="background:var(--tl)"></i>Noviembre, subió</span><span><i class="dot" style="background:var(--ink)"></i>Noviembre, bajó</span></div><div class="hb" id="c-tam"></div><p class="cap">Ventas en millones, octubre → noviembre.</p></div>
+      <div class="scroll"><table class="stack" id="tam"></table></div>
+      <p class="cap">Ventas en millones. Los pedidos de 4 a 7 neumáticos (el juego completo) crecieron de 195 a 288, con 41% de margen, y ocuparon parte del lugar de las operaciones de 8 o más, que dejan menos margen.</p>
+    </div>
+    <div>
+      <h3>Por etiqueta de Odoo</h3>
+      <div class="scroll"><table class="stack" id="etq"></table></div>
+      <p class="cap">La «Etiqueta Mostrador (Odoo)» se asignó por comportamiento de compra e incluye empresas que compran en el mostrador. No es el mismo grupo que el segmento Mostrador ($77,5 M), que es solo consumidor final de sucursales.</p>
+    </div>
+  </div>
+</section>
+
+<section id="mostrador">
+  <div class="sh"><span class="num">04</span><h2>Mostrador antes y después de ChatRoom: +56% de pedidos por día</h2></div>
+  <div class="ch" style="margin-bottom:16px"><h3>Pedidos por día en mostrador</h3><div id="c-most" style="margin-top:12px"></div></div>
+  <div class="scroll"><table class="stack" id="most"></table></div>
+  <p class="cap">Solo consumidor final de sucursales. El ticket de noviembre ($283 mil) es similar al de septiembre ($284 mil); el período previo a ChatRoom tuvo un ticket más alto. En noviembre coinciden ChatRoom, la pauta y la promo 4x3, así que la mejora no se puede atribuir a una sola cosa.</p>
+</section>
+
+<section id="vendedores">
+  <div class="sh"><span class="num">05</span><h2>Desarrollo por vendedor</h2></div>
+  <div class="ch" style="margin-bottom:16px"><h3>Ventas por vendedor, octubre → noviembre</h3><div class="leg"><span><i class="dot" style="background:var(--gr)"></i>Octubre</span><span><i class="dot" style="background:var(--tl)"></i>Noviembre, subió</span><span><i class="dot" style="background:var(--ink)"></i>Noviembre, bajó</span></div><div class="hb" id="c-vend"></div><p class="cap">Millones de pesos sin IVA.</p></div>
+  <div class="scroll"><table class="stack" id="vend"></table></div>
+  <p class="cap">Millones de pesos. CF = consumidor final, Empresas = empresas sin etiqueta de reventa. «Vendedor de Sucursal 1» y «Vendedor Sucursal 2» son usuarios compartidos.</p>
+  <div class="box" style="margin-top:14px"><b>Cómo leer la variación:</b> las ventas de Mariano bajaron $80,9 M, casi lo mismo que la caída total del mes ($83,4 M), porque concentra la cartera de reventa ($46,3 M de sus $60,8 M en noviembre). Es el reflejo de la baja del segmento, no de su desempeño. Lautaro más que duplicó sus ventas (+123%), apoyado en consumidor final.</div>
+</section>
+
+<section id="productos">
+  <div class="sh"><span class="num">06</span><h2>Medidas, marcas y servicios</h2></div>
+  <div class="g2">
+    <div class="blk" style="margin:0"><h3>Qué se ve</h3><ul class="d">
+      <li><b>255/70 R16</b> pasó de 67 a 226 unidades y es la segunda medida del mes, con 43% de margen.</li>
+      <li><b>R16</b> es el aro que más factura en noviembre ($93,3 M).</li>
+      <li><b>Sunfull</b> es el 77% de las ventas de neumáticos y su margen sube de 31% a 39%.</li>
+    </ul></div>
+    <div class="blk" style="margin:0"><h3>Qué mirar</h3><ul class="d">
+      <li><b>Camión R22,5:</b> de $150,3 M a $64,5 M. Es la mayor parte de la caída del mes.</li>
+      <li><b>175/70 R13:</b> de 295 a 42 unidades. Revisar si falta stock o demanda.</li>
+      <li><b>Triangle:</b> margen de 22%, vendido sobre todo a empresas.</li>
+      <li><b>Repuestos y accesorios:</b> el margen pasó de 39,1% a 5,0%. Probable costo mal cargado, a revisar.</li>
+    </ul></div>
+  </div>
+  <div class="g2" style="margin-top:22px">
+    <div class="ch"><h3>Medidas que más cambiaron</h3><div class="leg"><span><i class="dot" style="background:var(--gr)"></i>Octubre</span><span><i class="dot" style="background:var(--tl)"></i>Noviembre, subió</span><span><i class="dot" style="background:var(--ink)"></i>Noviembre, bajó</span></div><div class="hb" id="c-med"></div><p class="cap">Unidades, octubre → noviembre.</p></div>
+    <div class="ch"><h3>Ventas por rodado</h3><div class="leg"><span><i class="dot" style="background:var(--gr)"></i>Octubre</span><span><i class="dot" style="background:var(--tl)"></i>Noviembre, subió</span><span><i class="dot" style="background:var(--ink)"></i>Noviembre, bajó</span></div><div class="hb" id="c-aro"></div><p class="cap">Millones de pesos, octubre → noviembre.</p></div>
+  </div>
+  <div class="g2" style="margin-top:22px">
+    <div><h3>Por tipo de producto</h3><div class="scroll"><table class="stack" id="tipo"></table></div></div>
+    <div><h3>Marca por tipo de cliente, noviembre</h3><div class="scroll"><table class="stack" id="mtc"></table></div><p class="cap">Ventas en millones y margen.</p></div>
+  </div>
+  <h3 style="margin-top:22px">Marcas de neumáticos</h3>
+  <div class="scroll"><table class="stack" id="marca"></table></div>
+  <div class="g2" style="margin-top:22px">
+    <div><h3>Medidas más vendidas</h3><div class="scroll"><table class="stack" id="med"></table></div></div>
+    <div><h3>Por rodado</h3><div class="scroll"><table class="stack" id="aro"></table></div>
+      <h3 style="margin-top:20px">Servicios</h3><div class="scroll"><table class="stack" id="serv"></table></div></div>
+  </div>
+</section>
+
+<section id="clientes">
+  <div class="sh"><span class="num">07</span><h2>Clientes</h2></div>
+  <div class="g2">
+    <div><h3>Dónde cayeron las ventas</h3><div class="ch" style="margin-bottom:14px"><div class="leg"><span><i class="dot" style="background:var(--gr)"></i>Octubre</span><span><i class="dot" style="background:var(--tl)"></i>Noviembre, subió</span><span><i class="dot" style="background:var(--ink)"></i>Noviembre, bajó</span></div><div class="hb" id="c-cay"></div><p class="cap">Millones, octubre → noviembre.</p></div><div class="scroll"><table class="stack" id="cay"></table></div><p class="cap">Solo Jorma S.A. y Franco Cantero explican $60,7 M de los $83,4 M de diferencia contra octubre.</p></div>
+    <div><h3>Clientes sin etiqueta con mayor facturación (Sep a Nov)</h3><div class="scroll"><table class="stack" id="sin"></table></div><p class="cap">Lista para revisar con el equipo comercial y etiquetar. No se modificó nada en Odoo.</p></div>
+  </div>
+</section>
+
+<section>
+  <div class="sh"><span class="num">08</span><h2>Qué hacer en diciembre</h2></div>
+  <div class="kc">
+    <div><b>$215,7 M</b><span>presupuestos abiertos</span><small>312 creados en noviembre siguen sin confirmar. Seguirlos uno por uno</small></div>
+    <div class="o"><b>Cuentas grandes</b><span>visitar las que no repitieron</span><small>Empezando por Jorma S.A. y Franco Cantero</small></div>
+    <div class="o"><b>Costos</b><span>corregir y completar</span><small>CAM-0076, productos sin costo y repuestos y accesorios</small></div>
+    <div class="o"><b>Stock</b><span>175/70 R13</span><small>Confirmar si la caída fue por falta de stock</small></div>
+  </div>
+</section>
+
+<section id="metodo">
+  <div class="sh"><span class="num">09</span><h2>Método y límites</h2></div>
+  <div class="blk"><ul class="d sm">
+    <li><b>Margen</b> = subtotal sin IVA − (cantidad × costo del producto). El costo es el cargado hoy en la ficha del producto, no el del día de la venta. No descuenta comisiones, flete, costo financiero ni impuestos. 36 de 387 productos vendidos no tienen costo (sobre todo servicios): su margen figura en 100%.</li>
+    <li><b>Los costos cambiaron el 02/12.</b> Al actualizarlos, Odoo recalcula el margen de las ventas pasadas (por ejemplo, 185/60 R15 Sunfull pasó de $39.016 a $42.036 y 195/75 R16 de $64.398 a $69.826). Por eso el 1 al 20 de noviembre daba 43,3% en el corte del 21/11 y hoy da 40,3%. Los tres meses usan el mismo costo y se pueden comparar; septiembre es el más castigado.</li>
+    <li><b>Cámara CAM-0076</b> mal cargada (costo $1.088.429): resta $2,1 M a noviembre. Sin esa línea, el margen sería cerca de 40,4%.</li>
+    <li><b>Segmentos.</b> Mayorista / Reventa: clientes con esa etiqueta. Mostrador: consumidor final de sucursales sin esa etiqueta; Seguros / MELI / Otros se muestra aparte. Empresas sin etiqueta de reventa: clientes con CUIT, incluidas las flotas. El 25/11 se re-etiquetaron clientes y parte pasó a reventa (reventa del 1 al 20/11: de $64,7 M a $69,0 M).</li>
+    <li><b>Ganancia por segmento:</b> calculada por Lógica como ventas × margen de cada segmento.</li>
+  </ul></div>
+</section>
+</main>
+
+<footer style="margin-top:40px;border-top:2px solid var(--tl)"><div class="w" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:16px;font-size:13px;color:var(--mu)"><span>somoslogica.com.ar · San Luis, Argentina</span><a href="index.html" style="color:var(--tld)">← Volver al informe de noviembre</a></div></footer>
+
 <script>
+{
+const $=id=>document.getElementById(id);
+const P=(v,m)=>Math.max(0,Math.min(100,v/m*100)).toFixed(2)+'%';
+const hb=(id,rows,max,ref)=>{$(id).innerHTML=rows.map(r=>{const rf=r[4]??ref;return `<span>${r[0]}</span><div class="tr"><div class="bar ${r[3]||''}" style="width:${P(r[1],max)}"></div>${rf!=null?`<div class="ref" style="left:${P(rf,max)}"></div>`:''}</div><span class="v">${r[2]}</span>`}).join('')};
+const cols=(id,rows,max)=>{$(id).innerHTML='<div class="cl">'+rows.map(r=>`<div class="c${r[3]?' a':''}"><span class="v">${r[2]}</span><div class="bar" style="height:${P(r[1],max*1.2)}"></div></div>`).join('')+'</div><div class="cx">'+rows.map(r=>`<span>${r[0]}</span>`).join('')+'</div>'};
+const dumb=(id,rows,max)=>{$(id).innerHTML=rows.map(([l,a,b,t])=>{const lo=Math.min(a,b),hi=Math.max(a,b),up=b>=a;return `<span>${l}</span><div class="tr"><div class="ln${up?' up':''}" style="left:${P(lo,max)};width:calc(${P(hi,max)} - ${P(lo,max)})"></div><i class="d d1" style="left:${P(a,max)}"></i><i class="d d2${up?' up':''}" style="left:${P(b,max)}"></i></div><span class="v">${t}</span>`}).join('')};
+const stk=(id,rows,max,cls)=>{$(id).innerHTML=rows.map(([l,parts,t])=>`<span>${l}</span><div class="tr" style="height:22px"><div class="sk" style="width:${P(parts.reduce((a,b)=>a+b,0),max)}">${parts.map((v,i)=>`<div class="${cls[i]}" style="flex:${v} 0 0"></div>`).join('')}</div></div><span class="v">${t}</span>`).join('')};
+const fun=(id,rows)=>{const m=rows[0][1];$(id).innerHTML=rows.map(([l,v,t,c])=>`<div class="fn"><div class="fb ${c||''}" style="width:max(${P(v,m)},52px);max-width:62%"><b>${t}</b></div><span>${l}</span></div>`).join('')};
+const T=(id,h,rows,hl)=>{const el=document.getElementById(id);el.innerHTML='<thead><tr>'+h.map((x,i)=>`<th${i?' class="r"':''}>${x}</th>`).join('')+'</tr></thead><tbody>'+rows.map((r,k)=>`<tr${hl&&hl.includes(k)?' class="hl"':''}${r.tot?' class="tot"':''}>`+r.map((c,i)=>`<td${i?' class="r"':''} data-l="${h[i]}">${c}</td>`).join('')+'</tr>').join('')+'</tbody>';};
+const tot=a=>{a.tot=1;return a};
 
-const cs=getComputedStyle(document.documentElement);const V=n=>cs.getPropertyValue(n).trim();const C={m1:V('--gray')||'#C4C4C4',m2:'#66BBD3',m3:V('--teal')||'#0094BA',ink:V('--muted')||'#62666C',grid:V('--line')||'#E2E2E1',txt:V('--ink')||'#2A2A2E'};
-Chart.defaults.font.family='Poppins,system-ui,sans-serif';Chart.defaults.color=C.ink;
-const fmt=v=>v.toLocaleString('es-AR',{maximumFractionDigits:1});
-const base={responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:c=>' '+c.dataset.label+': '+fmt(c.parsed.y)}}},scales:{x:{grid:{display:false}},y:{beginAtZero:true,grid:{color:C.grid}}}};
-const lab={id:'lab',afterDatasetsDraw(ch){const x=ch.ctx;x.save();x.fillStyle=C.txt;x.font='600 11px Poppins';x.textAlign='center';ch.data.datasets.forEach((d,i)=>{ch.getDatasetMeta(i).data.forEach((b,j)=>{if(d.noLabel)return;x.fillText(fmt(d.data[j]),b.x,b.y-4)})});x.restore()}};
-const L=['Mostrador','Seguros/MELI','Empresas','Reventa'];
-const leg={...base,plugins:{...base.plugins,legend:{display:true}}};
-new Chart(c1,{type:'bar',plugins:[lab],data:{labels:L,datasets:[
-{label:'Sep',data:[60.8,9.2,144.8,208.5],backgroundColor:C.m1,borderRadius:3},{label:'Oct',data:[62.3,12.5,170.2,183.0],backgroundColor:C.m2,borderRadius:3},{label:'Nov',data:[77.5,38.3,111.3,117.5],backgroundColor:C.m3,borderRadius:3}]},options:leg});
-new Chart(c2,{type:'bar',data:{labels:[...L,'Total'],datasets:[
-{label:'Sep',data:[52.9,47.7,35.9,25.5,33.5],backgroundColor:C.m1,borderRadius:3},{label:'Oct',data:[52.3,45.5,32.1,31.6,35.2],backgroundColor:C.m2,borderRadius:3},{label:'Nov',data:[51.8,44.3,35.7,34.1,39.7],backgroundColor:C.m3,borderRadius:3}]},options:leg});
-new Chart(c3,{type:'bar',plugins:[lab],data:{labels:['Septiembre','1–15 Oct','16–31 Oct','Noviembre'],datasets:[{label:'Pedidos por día',data:[8.2,7.3,8.5,11.4],backgroundColor:[C.m1,C.m2,C.m2,C.m3],borderRadius:3}]},options:base});
-new Chart(c4,{type:'bar',plugins:[lab],data:{labels:['Septiembre','Octubre','Nov (proyección 21/11)','Nov (real)'],datasets:[{label:'Ventas',data:[423.3,428.0,298,344.6],backgroundColor:[C.m1,C.m2,'#9FD6E6',C.m3],borderRadius:3}]},options:base});
+T('proy',['Escenario','Proyectado','Real','Diferencia'],[['Conservador','290','344,6','+54,6'],['Base','298','344,6','+46,6'],['Optimista','309','344,6','+35,6']]);
 
-(function(){
-  var links=document.querySelectorAll('#nav a'),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
-  var ids=Object.keys(map);
-  function spy(){var y=window.scrollY+120,cur=ids[0];ids.forEach(function(id){var el=document.getElementById(id);if(el&&el.offsetTop<=y)cur=id});
-    links.forEach(function(a){a.classList.toggle('on',a===map[cur])});
-    document.getElementById('nav').scrollTo({left:map[cur].offsetLeft-20,behavior:'auto'});
-    document.getElementById('totop').classList.toggle('show',window.scrollY>600)}
-  window.addEventListener('scroll',spy,{passive:true});spy();
-  document.getElementById('totop').addEventListener('click',function(){window.scrollTo({top:0})});
-})();
+const S=[['Mostrador (consumidor final, sucursales)',60.8,62.3,77.5,52.9,52.3,51.8],['Consumidor final vía Seguros / MELI / Otros',9.2,12.5,38.3,47.7,45.5,44.3],['Empresas sin etiqueta de reventa',144.8,170.2,111.3,35.9,32.1,35.7],['Mayorista / Reventa',208.5,183.0,117.5,25.5,31.6,34.1],['Total',423.3,428.0,344.6,33.5,35.2,39.7]];
+const f=x=>x.toFixed(1).replace('.',',');
+const short=['Mostrador','Seguros / MELI','Empresas','Mayorista / Reventa','Total'];
+const gb=(id,k,max,suf)=>document.getElementById(id).innerHTML=S.slice(0,4).map((r,i)=>`<span>${short[i]}</span><div class="bars">${[0,1,2].map(j=>`<div class="bar ${['s','o','nv'][j]}" style="width:${(r[k+j]/max*82).toFixed(1)}%"><span>${f(r[k+j])}${suf}</span></div>`).join('')}</div>`).join('');
+gb('gv',1,210,'');gb('gm',4,60,'%');
+
+T('seg',['Segmento','Sep','Oct','Nov','Nov vs Oct','Margen Sep','Margen Oct','Margen Nov','Var. margen'],[
+['Mostrador (consumidor final, sucursales)','60,8','62,3','77,5','+24%','52,9%','52,3%','51,8%','−0,5 pp'],
+['Consumidor final vía Seguros / MELI / Otros','9,2','12,5','38,3','+206%','47,7%','45,5%','44,3%*','−1,2 pp'],
+['Empresas sin etiqueta de reventa','144,8','170,2','111,3','−35%','35,9%','32,1%','35,7%','+3,6 pp'],
+['Mayorista / Reventa','208,5','183,0','117,5','−36%','25,5%','31,6%','34,1%','+2,5 pp'],
+tot(['Total','423,3','428,0','344,6','−19%','33,5%','35,2%','39,7%','+4,5 pp'])],[0,1]);
+
+T('gan',['Segmento','Sep','Oct','Nov','Nov vs Oct'],[['Mostrador','32,2','32,6','40,1','+7,5'],['Seguros / MELI / Otros','4,4','5,7','17,0','+11,3'],['Empresas sin etiqueta','52,0','54,6','39,7','−14,9'],['Mayorista / Reventa','53,2','57,8','40,1','−17,7'],tot(['Total','141,6','150,7','137,0','−13,7'])],[0,1]);
+
+const br=[["Seguros / MELI",11.3],["Mostrador",7.5],["Empresas",-14.9],["Mayorista / Reventa",-17.7]];
+document.getElementById('bridge').innerHTML=br.map(([n,v])=>`<span>${n}</span><div class="t"><div class="b ${v>0?'pos':'neg'}" style="width:${(Math.abs(v)/20*50).toFixed(1)}%"></div></div><span class="v" style="color:var(${v>0?'--tl':'--ink'})">${v>0?'+':'−'}${f(Math.abs(v))}</span>`).join('');
+
+T('tramo',['Tramo','Sep','Oct','Nov'],[['1 al 20','267,4','221,5','219,9'],['21 a fin de mes','155,9','206,5','124,7'],tot(['Total','423,3','428,0','344,6'])]);
+
+T('perf',['Segmento','Clientes','Pedidos','Ticket prom.','Neum. por pedido','Margen','% de ventas'],[['Mostrador (consumidor final, sucursales)','226','274','$283 mil','2,2','51,8%','22%'],['Consumidor final vía Seguros / MELI / Otros','74','79','$485 mil','2,8','44,3%*','11%'],['Empresas sin etiqueta de reventa','129','187','$595 mil','2,2','35,7%','32%'],['Mayorista / Reventa','60','178','$660 mil','7,3','34,1%','34%']],[0,1]);
+
+T('tam',['Neumáticos por pedido','Sep','Oct','Nov','Margen Nov','Pedidos Sep / Oct / Nov'],[['Sin neumáticos','21,9','15,4','17,1','62,9%','219 / 183 / 180'],['1 a 3','76,1','80,8','62,9','41,2%','220 / 243 / 201'],['4 a 7','118,7','130,6','167,3','41,0%','178 / 195 / 288'],['8 o más','206,6','201,2','97,4','32,5%','77 / 72 / 49']],[2]);
+
+T('etq',['Etiqueta','Sep','Oct','Nov','Nov vs Oct','Margen Nov'],[['Mayorista / Reventa','208,5','183,0','117,5','−36%','34,1%'],['Flotas','16,6','58,1','31,0','−47%','38,7%'],['Etiqueta Mostrador (Odoo)','153,0','136,0','153,6','+13%','45,1%'],['Sin etiqueta','45,3','50,9','42,5','−17%','36,7%']],[2]);
+
+T('most',['Período','Ventas M','Pedidos','Clientes','Días con venta','Pedidos por día','Ticket'],[['Septiembre','60,8','214','169','26','8,2','$284 mil'],['1 al 15 de octubre (previo)','29,0','87','74','12','7,3','$333 mil'],['16 al 31 de octubre (implementación)','33,4','119','95','14','8,5','$280 mil'],['Noviembre (ChatRoom activo)','77,5','274','226','24','11,4','$283 mil']],[3]);
+
+T('vend',['Vendedor','Sep','Oct','Nov','Nov vs Oct','Margen Nov','Ganancia Nov','CF','Empresas','Reventa'],[
+['Mariano Fernández','153,4','141,7','60,8','−57%','32,5%','19,8','1,0','13,4','46,3'],
+['Jorge Orozco','70,8','64,5','49,2','−24%','28,2%','13,9','0,9','25,7','22,6'],
+['Lautaro Cadelago','14,2','21,4','47,8','+123%','44,1%','21,1','38,3','8,2','1,2'],
+['Luciano Spagnuolo','51,7','49,7','44,7','−10%','41,3%','18,4','18,3','25,7','0,6'],
+['Vendedor de Sucursal 1','32,6','43,2','39,0','−10%','48,2%','18,8','10,1','26,7','2,1'],
+['Tomás Palomino','40,2','52,2','35,7','−32%','39,4%','14,1','8,3','2,9','24,5'],
+['Gonzalo Gatica','38,3','26,5','25,6','−3%','52,4%','13,4','20,5','2,2','2,8'],
+['Rodrigo Aime','8,5','12,2','18,5','+52%','37,5%','6,9','1,8','4,2','12,5'],
+['Rodrigo Cozzolino','0,0','3,1','12,0','+287%','42,9%','5,1','6,1','0,9','5,0'],
+['Vendedor Sucursal 2','13,6','13,4','11,6','−13%','47,6%','5,5','10,4','1,2','0,0']],[2,7,8]);
+
+T('tipo',['Tipo','Ventas Sep / Oct / Nov','Margen Sep / Oct / Nov'],[['Neumáticos','395,5 / 406,2 / 320,5','30,0 / 32,7 / 37,3%'],['Servicios','17,2 / 15,0 / 15,8','99,9 / 99,8 / 99,8%'],['Repuestos y accesorios','5,7 / 4,8 / 6,1','47,2 / 39,1 / 5,0%'],['Otros (precurados y varios)','4,9 / 2,0 / 2,2','62,0 / 51,7 / 61,5%']]);
+
+T('mtc',['Marca','Consumidor final','Empresas','Reventa'],[['Sunfull','83,8 · 45%','62,5 · 37%','99,1 · 35%'],['Triangle','1,0 · 32%','14,1 · 22%','3,4 · 20%'],['Bridgestone','5,2 · 41%','2,2 · 26%','—'],['Atrezzo','2,8 · 33%','0,2 · 14%','3,5 · 27%'],['Sailun','0,3 · 50%','2,9 · 28%','2,3 · 14%']]);
+
+T('marca',['Marca','Ventas Sep / Oct / Nov','Unidades','Margen %'],[['Sunfull','313,8 / 290,4 / 245,4','2.866 / 2.467 / 2.157','31 / 34 / 39'],['Triangle','8,0 / 28,8 / 18,5','24 / 77 / 44','27 / 20 / 22'],['Bridgestone','16,3 / 25,7 / 7,4','52 / 64 / 33','31 / 32 / 37'],['Atrezzo','1,1 / 0,8 / 6,5','14 / 10 / 89','35 / 38 / 29'],['Sailun','9,5 / 12,9 / 5,5','108 / 107 / 45','29 / 30 / 23'],['Mirage','0,7 / 3,9 / 4,7','4 / 22 / 32','33 / 42 / 41'],['Firestone','5,1 / 8,3 / 4,6','34 / 28 / 20','25 / 36 / 47'],['Zetum','9,6 / 7,2 / 2,4','24 / 18 / 6','22 / 21 / 19'],['Firemax','9,8 / 2,4 / 1,1','114 / 28 / 12','32 / 36 / 35'],['Otras / sin marca en el nombre','21,7 / 25,8 / 24,4','85 / 119 / 108','27 / 32 / 34']],[0]);
+
+T('med',['Medida','Unidades Sep / Oct / Nov','Ventas Nov','Margen Nov'],[['175/65 R14','387 / 301 / 331','21,0','38%'],['255/70 R16','83 / 67 / 226','39,0','43%'],['185/65 R14','103 / 89 / 186','12,7','39%'],['165/70 R13','47 / 131 / 137','7,9','41%'],['185/60 R15','186 / 158 / 135','10,2','41%'],['295/80 R22,5 (camión)','192 / 253 / 130','53,7','26%'],['175/70 R14','157 / 220 / 123','8,6','31%'],['185/65 R15','147 / 116 / 120','9,9','45%'],['185/70 R14','80 / 99 / 96','6,7','37%'],['265/70 R16','111 / 78 / 82','15,2','44%'],['195/65 R15','43 / 39 / 75','6,7','45%'],['205/55 R16','134 / 151 / 63','7,1','44%'],['175/70 R13','337 / 295 / 42','2,8','38%']],[1,2,10]);
+
+T('aro',['Aro','Unidades Sep / Oct / Nov','Ventas Sep / Oct / Nov','Margen Nov'],[['R16','665 / 563 / 627','76,6 / 71,9 / 93,3','42%'],['R22,5','257 / 365 / 158','104,7 / 150,3 / 64,5','26%'],['R15','796 / 541 / 590','68,2 / 46,9 / 54,2','41%'],['R14','805 / 737 / 756','48,6 / 49,0 / 50,7','37%'],['R17','259 / 200 / 166','37,7 / 34,2 / 27,3','38%'],['R13','384 / 426 / 179','21,1 / 23,9 / 10,8','40%'],['R18','34 / 49 / 29','7,7 / 11,3 / 8,8','32%'],['R17,5','31 / 25 / 18','8,5 / 5,6 / 4,7','47%']],[0]);
+
+T('serv',['Servicio','Unidades Sep / Oct / Nov','Ventas Nov'],[['Servicio completo PCR','128 / 110 / 130','6,02'],['Servicio completo LTR','75 / 62 / 53','2,89'],['Tren delantero','37 / 29 / 30','2,69'],['Servicio completo TBR','17 / 19 / 15','1,32'],['Balanceo PCR','63 / 65 / 38','0,62'],['Balanceo LTR + TBR','16 / 24 / 24','0,62'],['Alineación (PCR, LTR y TBR)','20 / 17 / 18','0,75']]);
+
+T('cay',['Cliente','Sep','Oct','Nov'],[['Jorma S.A.','0,3','40,6','0,0'],['Franco Cantero','33,9','34,6','14,5'],['Serving S.R.L.','0,0','13,3','0,0'],['Estado Provincia de San Luis','0,0','8,5','0,0'],['Transporte Arce Hnos S.A.','0,0','5,9','0,0'],['Gustavo Eloy Arco','0,0','5,7','0,0']]);
+
+cols('c-vm',[['Septiembre<br>margen 33,5%',423.3,'$423,3 M'],['Octubre<br>margen 35,2%',428.0,'$428,0 M'],['Noviembre<br>margen 39,7%',344.6,'$344,6 M',1]],430);
+stk('c-cfb',[['Septiembre',[70.0,353.3],'$423,3 M'],['Octubre',[74.8,353.2],'$428,0 M'],['Noviembre',[115.8,228.8],'$344,6 M']],430,['c1','c4']);
+stk('c-tr',[['Septiembre',[267.4,155.9],'$423,3 M'],['Octubre',[221.5,206.5],'$428,0 M'],['Noviembre',[219.9,124.7],'$344,6 M']],430,['c1','c2']);
+dumb('c-tam',[['8 o más',201.2,97.4,'201,2 → 97,4'],['4 a 7',130.6,167.3,'130,6 → 167,3'],['1 a 3',80.8,62.9,'80,8 → 62,9'],['Sin neumáticos',15.4,17.1,'15,4 → 17,1']],210);
+cols('c-most',[['Septiembre',8.2,'8,2'],['1 al 15 oct<br>previo',7.3,'7,3'],['16 al 31 oct<br>implementación',8.5,'8,5'],['Noviembre<br>ChatRoom activo',11.4,'11,4',1]],12);
+dumb('c-vend',[['Mariano Fernández',141.7,60.8,'141,7 → 60,8'],['Jorge Orozco',64.5,49.2,'64,5 → 49,2'],['Lautaro Cadelago',21.4,47.8,'21,4 → 47,8'],['Luciano Spagnuolo',49.7,44.7,'49,7 → 44,7'],['Vendedor de Sucursal 1',43.2,39.0,'43,2 → 39,0'],['Tomás Palomino',52.2,35.7,'52,2 → 35,7'],['Gonzalo Gatica',26.5,25.6,'26,5 → 25,6'],['Rodrigo Aime',12.2,18.5,'12,2 → 18,5'],['Rodrigo Cozzolino',3.1,12.0,'3,1 → 12,0'],['Vendedor Sucursal 2',13.4,11.6,'13,4 → 11,6']],145);
+dumb('c-med',[['255/70 R16',67,226,'67 → 226'],['185/65 R14',89,186,'89 → 186'],['195/65 R15',39,75,'39 → 75'],['175/65 R14',301,331,'301 → 331'],['295/80 R22,5',253,130,'253 → 130'],['175/70 R14',220,123,'220 → 123'],['205/55 R16',151,63,'151 → 63'],['175/70 R13',295,42,'295 → 42']],340);
+dumb('c-aro',[['R16',71.9,93.3,'71,9 → 93,3'],['R15',46.9,54.2,'46,9 → 54,2'],['R14',49.0,50.7,'49,0 → 50,7'],['R17',34.2,27.3,'34,2 → 27,3'],['R13',23.9,10.8,'23,9 → 10,8'],['R22,5',150.3,64.5,'150,3 → 64,5']],155);
+dumb('c-cay',[['Jorma S.A.',40.6,0,'40,6 → 0'],['Franco Cantero',34.6,14.5,'34,6 → 14,5'],['Serving S.R.L.',13.3,0,'13,3 → 0'],['Estado Prov. de San Luis',8.5,0,'8,5 → 0'],['Transporte Arce Hnos',5.9,0,'5,9 → 0'],['Gustavo Eloy Arco',5.7,0,'5,7 → 0']],42);
+T('sin',['Cliente','Ventas M','Pedidos','Neumáticos'],[['Serving S.R.L.','13,3','1','32'],['Miguel Ángel Ojeda','10,6','72','55'],['Transporte Micaela S.A.','10,3','2','26'],['Gonzalo Tobías Martínez','10,0','3','24'],['Estado Provincia de San Luis','8,5','1','12'],['Vialmaq SAS','8,2','2','21']]);
+}
 </script>
 </body>
 </html>
